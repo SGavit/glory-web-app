@@ -3463,16 +3463,29 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
 .public-reader .reader-size-value {
   font-size:13px;
 }
-.public-reader .reader-tools .theme-toggle {
-  flex:0 0 auto;
-  min-width:64px;
+.public-reader .reader-tools .reader-theme-toggle {
+  display:inline-flex;
+  flex:0 0 44px;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  min-width:44px;
   min-height:44px;
-  padding:0 10px;
-  gap:6px;
+  padding:0;
+  border-radius:10px;
 }
-.public-reader .reader-tools .theme-toggle small {
-  font-size:14px;
-  font-weight:700;
+.public-reader .reader-tools .reader-theme-toggle svg {
+  display:block;
+  width:19px;
+  height:19px;
+}
+.public-reader .reader-tools .reader-theme-toggle:hover {
+  border-color:var(--navy-accent,#476b9b);
+  background:var(--navy-surface-soft,#edf2f8);
+}
+.public-reader .reader-tools .reader-theme-toggle:focus-visible {
+  outline:2px solid var(--navy-accent,#476b9b);
+  outline-offset:2px;
 }
 .public-reader .reader-song-meta {
   margin:8px 0 12px;
