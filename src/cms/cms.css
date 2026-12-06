@@ -4017,3 +4017,82 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   }
 }
 
+
+
+/* Reader controls: consistent icon sizing and explicit light/dark states. */
+.app-theme .public-reader .reader-tools .reader-size-btn,
+.app-theme .public-reader .reader-tools .reader-theme-toggle,
+.app-theme .public-reader .reader-actions .reader-icon-button {
+  box-sizing:border-box;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 44px!important;
+  width:44px!important;
+  min-width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  padding:0!important;
+  border:1px solid var(--navy-border)!important;
+  border-radius:10px!important;
+  background:var(--navy-surface-soft)!important;
+  color:var(--navy-text)!important;
+  box-shadow:none!important;
+  cursor:pointer;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease;
+}
+.app-theme .public-reader .reader-tools .reader-size-btn {
+  font-size:16px!important;
+  font-weight:750!important;
+  line-height:1!important;
+}
+.app-theme .public-reader .reader-tools .reader-size-value {
+  color:var(--navy-muted)!important;
+}
+.app-theme .public-reader .reader-actions .reader-icon-button svg,
+.app-theme .public-reader .reader-tools .reader-theme-toggle svg {
+  display:block;
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.app-theme .public-reader .reader-actions .reader-favorite-button.is-favorite {
+  background:var(--navy-accent-soft)!important;
+  border-color:var(--navy-accent)!important;
+  color:var(--navy-accent-strong)!important;
+}
+.app-theme .public-reader .reader-actions .reader-favorite-button.is-favorite svg path {
+  fill:currentColor;
+}
+.app-theme .public-reader .reader-actions .reader-video-toggle[aria-expanded="true"] {
+  background:var(--navy-accent-soft)!important;
+  border-color:var(--navy-accent)!important;
+  color:var(--navy-accent-strong)!important;
+}
+.app-theme .public-reader .reader-tools .reader-size-btn:hover,
+.app-theme .public-reader .reader-tools .reader-theme-toggle:hover,
+.app-theme .public-reader .reader-actions .reader-icon-button:hover {
+  background:var(--navy-table)!important;
+  border-color:var(--navy-accent)!important;
+}
+.app-theme .public-reader .reader-tools .reader-size-btn:focus-visible,
+.app-theme .public-reader .reader-tools .reader-theme-toggle:focus-visible,
+.app-theme .public-reader .reader-actions .reader-icon-button:focus-visible {
+  outline:2px solid var(--navy-accent)!important;
+  outline-offset:2px;
+}
+@media(max-width:520px) {
+  .app-theme .public-reader .reader-tools .reader-size-btn,
+  .app-theme .public-reader .reader-tools .reader-theme-toggle,
+  .app-theme .public-reader .reader-actions .reader-icon-button {
+    flex-basis:44px!important;
+    width:44px!important;
+    min-width:44px!important;
+    height:44px!important;
+    min-height:44px!important;
+  }
+}
