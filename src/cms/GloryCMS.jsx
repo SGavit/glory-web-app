@@ -6,6 +6,7 @@ import {ref,onValue,get,set,update,push,remove,query,orderByChild,equalTo} from 
 import {normalizeSong as norm,normalizeTaxonomyValue as taxonomyNormalize,taxonomyKey,uniqueTaxonomyValues,mergeTaxonomyOptions,DEFAULT_CATEGORIES,DEFAULT_LANGUAGES} from "./songData";
 import {saveSongToFirebase,allocateNextSongNo} from "./songRepository";
 import SongEditorWorkspace from "./SongEditorWorkspace";
+import { FaMoon, FaSun } from "react-icons/fa";
 import {auth,database} from "../firebaseConfig";
 import "./cms.css";
 const Ctx=createContext(null), useAuth=()=>useContext(Ctx);
@@ -16,6 +17,7 @@ function ThemeProvider({children}){
  return <ThemeCtx.Provider value={{theme,setTheme}}><div className="app-theme" data-theme={theme}>{children}</div></ThemeCtx.Provider>;
 }
 function ThemeToggle(){const {theme,setTheme}=useTheme();return <button className="theme-toggle" type="button" onClick={()=>setTheme(t=>t==="light"?"dark":"light")} aria-label={theme==="light"?"Switch to dark theme":"Switch to light theme"} title={theme==="light"?"Dark theme":"Light theme"}><span>{theme==="light"?"☾":"☀"}</span><small>{theme==="light"?"Dark":"Light"}</small></button>;}
+function PublicThemeToggle(){const {theme,setTheme}=useTheme();const toDark=theme==="light";return <button className="public-theme-toggle" type="button" onClick={()=>setTheme(t=>t==="light"?"dark":"light")} aria-label={toDark?"Switch to dark theme":"Switch to light theme"} title={toDark?"Switch to dark theme":"Switch to light theme"}>{toDark?<FaMoon aria-hidden="true"/>:<FaSun aria-hidden="true"/>}</button>;}
 function ReaderThemeToggle(){const {theme,setTheme}=useTheme();const toDark=theme==="light";return <button className="theme-toggle reader-theme-toggle" type="button" onClick={()=>setTheme(t=>t==="light"?"dark":"light")} aria-label={toDark?"Switch to dark theme":"Switch to light theme"} title={toDark?"Switch to dark theme":"Switch to light theme"}><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{toDark?<><path d="M20.2 15.4A8.5 8.5 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"/></>:<><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></>}</svg></button>;}
 const perms={SUPER_ADMIN:["read","create","edit","publish","archive","taxonomy","reports","resolve","roles","announce","settings","dailyVerses"],ADMIN:["read","create","edit","publish","archive","taxonomy","reports","resolve","announce","settings","dailyVerses"],CONTENT_MANAGER:["read","create","edit","reports"],USER:[]};
 const can=(r,p)=>(perms[r]||[]).includes(p), labels={SUPER_ADMIN:"Super Admin",ADMIN:"Admin",CONTENT_MANAGER:"Content Manager",USER:"Member"};
@@ -380,7 +382,7 @@ function PublicHome(){
  const shown=filtered.slice(0,visibleCount);
  const updateFilter=(setter,value)=>{setter(value);setVisibleCount(12);};
  return <div className="public">
-  <header><Link to="/" className={`public-brand public-brand-${theme}`} aria-label="Glory Song Library"><img className="public-brand-icon" src={`${process.env.PUBLIC_URL}/glory-logo.svg`} alt="" /><span className="public-brand-copy"><b>Glory</b><small>Song Library</small></span></Link><nav className="public-header-links"><a href="#explore">Explore</a><ThemeToggle/><Link className="secondary-btn" to="/login">Editor sign in</Link></nav></header>
+  <header><Link to="/" className={`public-brand public-brand-${theme}`} aria-label="Glory Song Library"><img className="public-brand-icon" src={`${process.env.PUBLIC_URL}/glory-logo.svg`} alt="" /><span className="public-brand-copy"><b>Glory</b><small>Song Library</small></span></Link><nav className="public-header-links"><a href="#explore">Explore</a><PublicThemeToggle/><Link className="secondary-btn" to="/login">Editor sign in</Link></nav></header>
   <section className="hero"><span className="hero-kicker">A LIBRARY FOR WORSHIP</span><h1>Sing with <em>one heart.</em></h1><p>Find the songs, lyrics and chords that bring your community together.</p>
    <div className="public-search"><span aria-hidden="true">⌕</span><input ref={searchInputRef} value={queryText} onChange={e=>updateFilter(setQueryText,e.target.value)} placeholder="Search songs, lyrics, language or category…" aria-label="Search songs"/>{queryText&&<button type="button" onClick={()=>updateFilter(setQueryText,"")} aria-label="Clear search">×</button>}<kbd>Ctrl / ⌘ K</kbd></div>
    <div className="hero-meta"><span>♫ {allSongs.length} published songs in the library</span><span>·</span><span>Multiple languages</span></div>
