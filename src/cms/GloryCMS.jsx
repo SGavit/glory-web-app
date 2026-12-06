@@ -337,7 +337,7 @@ const ENGLISH_LETTERS="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 function PublicHome(){
  const {theme}=useTheme();
  const {value:s,error}=usePublicSongs(),{value:d}=useData("dailyVerse"),{value:config}=useData("appConfig");
- const [queryText,setQueryText]=useState(""),[activeTab,setActiveTab]=useState("songs"),[script,setScript]=useState("devanagari");
+ const [queryText,setQueryText]=useState(""),[activeTab,setActiveTab]=useState("songs"),[script,setScript]=useState("devanagari"),[filtersOpen,setFiltersOpen]=useState(false);
  const searchInputRef=useRef(null);
  useEffect(()=>{
   const focusSearch=event=>{
@@ -382,12 +382,13 @@ function PublicHome(){
   </section>
   {d&&<section className="daily"><small>TODAY'S VERSE</small><p>“{d.text}”</p><b>{d.reference}</b></section>}
   <section className="library" id="explore">
-   <div className="library-heading"><div><span className="section-kicker">DISCOVER THE COLLECTION</span><h2>Explore the library</h2><p>Browse worship songs or find one by its first letter.</p></div><span className="library-count">{filtered.length} {filtered.length===1?"song":"songs"}</span></div>
+   <div className="library-heading"><div><span className="section-kicker">DISCOVER THE COLLECTION</span><h2>Explore the library</h2><p>Browse worship songs or find one by its first letter.</p></div></div>
    <div className="public-tabs" role="tablist" aria-label="Library browsing mode">
     <button type="button" role="tab" aria-selected={activeTab==="songs"} className={activeTab==="songs"?"active":""} onClick={()=>{setActiveTab("songs");setLetter("");setVisibleCount(12);}}>♫ <span>Songs</span></button>
     <button type="button" role="tab" aria-selected={activeTab==="letters"} className={activeTab==="letters"?"active":""} onClick={()=>{setActiveTab("letters");setLetter("");setVisibleCount(12);}}>⌗ <span>Letters</span></button>
    </div>
-   <div className="public-controls">
+   <button type="button" className="public-filter-toggle" aria-expanded={filtersOpen} aria-controls="public-library-filters" onClick={()=>setFiltersOpen(open=>!open)}><span>☷</span> Filters <span className="filter-toggle-state">{filtersOpen?"Hide":"Show"}</span></button>
+   <div className={`public-controls${filtersOpen?" filters-open":""}`} id="public-library-filters">
     <label className="public-filter"><span>Language</span><select value={language} onChange={e=>updateFilter(setLanguage,e.target.value)}><option value="ALL">All languages</option>{languages.map(x=><option key={x} value={x}>{x}</option>)}</select></label>
     <label className="public-filter"><span>Category</span><select value={category} onChange={e=>updateFilter(setCategory,e.target.value)}><option value="ALL">All categories</option>{categories.map(x=><option key={x} value={x}>{x}</option>)}</select></label>
     <label className="public-filter"><span>Sort by</span><select value={sort} onChange={e=>updateFilter(setSort,e.target.value)}><option value="title">Title (A–Z)</option><option value="number">Song number</option><option value="language">Language</option><option value="recent">Recently updated</option></select></label>
