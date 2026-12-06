@@ -3316,3 +3316,107 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
 @media(max-width:380px) {
   .public .letter-list { grid-template-columns:repeat(6,minmax(40px,1fr)); }
 }
+
+ 
+/* Public song reader — mobile-first worship layout */
+.public-reader {
+  padding-top:max(10px,env(safe-area-inset-top));
+  padding-bottom:max(28px,env(safe-area-inset-bottom));
+}
+.public-reader .reader-header {
+  position:sticky;
+  top:0;
+  z-index:30;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:8px 0;
+  background:var(--reader-bg,rgba(255,255,255,.94));
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.public-reader .reader-back {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 13px;
+  border:1px solid var(--reader-border,#d6deea);
+  border-radius:10px;
+  color:var(--reader-text,#26364b);
+  font-size:13px;
+  font-weight:650;
+  text-decoration:none;
+}
+.public-reader .reader-tools { gap:7px; }
+.public-reader .reader-size-btn {
+  min-width:44px;
+  min-height:44px;
+  border-radius:10px;
+  font-size:15px;
+  font-weight:700;
+}
+.public-reader .reader-size-value {
+  min-width:42px;
+  color:var(--reader-muted,#65748a);
+  font-size:12px;
+  text-align:center;
+}
+.public-reader article > small,
+.public-reader .reader-song-meta,
+.public-reader article section h3 {
+  color:var(--reader-muted,#596b82);
+  font-size:13px;
+  line-height:1.5;
+}
+.public-reader .reader-song-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:8px 0 10px;
+}
+.public-reader .reader-song-tags span {
+  display:inline-flex;
+  align-items:center;
+  min-height:28px;
+  padding:3px 10px;
+  border:1px solid var(--reader-border,#d6deea);
+  border-radius:999px;
+  color:var(--reader-muted,#596b82);
+  font-size:12px;
+  font-weight:650;
+}
+.public-reader .reader-song-meta { font-size:13px; }
+.public-reader .reader-actions { display:flex; gap:8px; margin:10px 0 14px; }
+.public-reader .reader-actions button,
+.public-reader .reader-watch-toggle {
+  min-height:44px;
+  padding:0 14px;
+  border:1px solid var(--reader-border,#cbd6e5);
+  border-radius:10px;
+  background:var(--reader-surface,#f2f5f9);
+  color:var(--reader-text,#26364b);
+  font-size:13px;
+  font-weight:650;
+}
+.public-reader .reader-video { margin:0 0 18px; }
+.public-reader .reader-video .reader-watch-toggle { width:100%; text-align:left; }
+.public-reader .reader-video .public-youtube-frame { margin-top:10px; }
+.public-reader article section h3 {
+  margin:22px 0 10px;
+  font-weight:750;
+  letter-spacing:.04em;
+}
+.public-reader article section p {
+  font-size:var(--reader-lyrics-size,18px);
+  line-height:1.75;
+}
+@media(max-width:520px) {
+  .public-reader { padding-left:14px; padding-right:14px; }
+  .public-reader .reader-header { margin:0 -2px 12px; }
+  .public-reader .reader-tools { gap:5px; }
+  .public-reader .reader-size-btn { min-width:44px; min-height:44px; }
+  .public-reader .reader-size-value { min-width:34px; font-size:12px; }
+  .public-reader article h1 { font-size:clamp(23px,6vw,29px); line-height:1.2; }
+  .public-reader article section p { line-height:1.78; }
+}
