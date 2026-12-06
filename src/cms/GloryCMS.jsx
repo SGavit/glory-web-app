@@ -412,11 +412,11 @@ function PublicHome(){
 }
 function PublicSong(){
  const {id}=useParams(),{value,error}=usePublicSongs(),s=value?.[id]&&norm(id,value[id]),[fontSize,setFontSize]=useState(18);
- const [videoOpen,setVideoOpen]=useState(()=>{try{return localStorage.getItem("glory-reader-video:"+id)==="open";}catch{return false;}});
+ const [videoOpen,setVideoOpen]=useState(()=>{try{return sessionStorage.getItem("glory-reader-video:"+id)==="open";}catch{return false;}});
  const [isFavorite,setIsFavorite]=useState(()=>{try{return JSON.parse(localStorage.getItem("glory-favorite-songs")||"[]").includes(id);}catch{return false;}});
  const clampSize=n=>Math.max(14,Math.min(36,n));
  const languageTag=lang=>{const v=String(lang||"").toLowerCase();if(v.includes("hindi"))return "hi";if(v.includes("marathi"))return "mr";if(v.includes("gujarati"))return "gu";if(v.includes("english"))return "en";return undefined;};
- useEffect(()=>{try{localStorage.setItem("glory-reader-video:"+id,videoOpen?"open":"closed");}catch{}},[id,videoOpen]);
+ useEffect(()=>{try{sessionStorage.setItem("glory-reader-video:"+id,videoOpen?"open":"closed");}catch{}},[id,videoOpen]);
  useEffect(()=>{if(!s)return;let lock=null,active=true;const request=async()=>{try{if("wakeLock" in navigator){lock=await navigator.wakeLock.request("screen");if(!active)await lock.release();}}catch{}};request();const release=()=>{if(lock)lock.release().catch(()=>{});};document.addEventListener("visibilitychange",request);return()=>{active=false;document.removeEventListener("visibilitychange",request);release();};},[!!s]);
  const shareSong=async()=>{const url=window.location.href;try{if(navigator.share)await navigator.share({title:s?.songTitle||"Glory song",url});else if(navigator.clipboard)await navigator.clipboard.writeText(url);}catch{}};
  const toggleFavorite=()=>{try{const saved=JSON.parse(localStorage.getItem("glory-favorite-songs")||"[]");const next=Array.isArray(saved)?saved:[];const updated=isFavorite?next.filter(songId=>songId!==id):[...new Set([...next,id])];localStorage.setItem("glory-favorite-songs",JSON.stringify(updated));setIsFavorite(!isFavorite);}catch{}};
