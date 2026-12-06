@@ -3821,3 +3821,40 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   outline:2px solid var(--cms-accent,#477b5a);
   outline-offset:2px;
 }
+
+
+/* Mobile public search: lightweight glass surface, preserving the existing hero */
+@media (max-width: 600px) {
+  .public .hero .public-search {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(220, 235, 255, 0.38);
+    box-shadow: 0 4px 14px rgba(3, 15, 32, 0.12);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .public .hero .public-search:focus-within {
+    background: rgba(255, 255, 255, 0.17);
+    border-color: rgba(225, 240, 255, 0.72);
+    box-shadow: 0 0 0 3px rgba(210, 230, 255, 0.16);
+  }
+  .public .hero .public-search > span,
+  .public .hero .public-search > button {
+    color: #f3f7ff;
+  }
+  .public .hero .public-search input {
+    color: #ffffff;
+    caret-color: #ffffff;
+  }
+  .public .hero .public-search input::placeholder {
+    color: rgba(240, 246, 255, 0.78);
+    opacity: 1;
+  }
+}
+
+/* Keep the glass treatment in both public theme modes. */
+@media (max-width: 600px) {
+  .app-theme .public .hero .public-search {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(220, 235, 255, 0.38) !important;
+  }
+}
