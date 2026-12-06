@@ -197,7 +197,7 @@ function Songs(){
      <button type="button" className="secondary-btn" onClick={()=>{setSearchParams({}, {replace:true});Select([]);}}>Reset filters</button>
      <span className="song-library-count">{rows.length.toLocaleString()} matching songs · {all.length.toLocaleString()} total</span>
     </div>
-   </div>
+   </div>}
    {error&&<p className="error-box">{error}</p>}
    {!songsData&& !error&&<div className="song-index-empty"><b>Loading song library…</b></div>}
    {songsData&&Object.keys(songsData).length===0&&<Empty title="No songs found" text="Your existing /songs collection is empty."/>}
