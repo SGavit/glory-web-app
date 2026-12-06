@@ -1,14 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <defs>
-    <linearGradient id="glory" x1="70" y1="55" x2="445" y2="455" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#16B9F4"/>
-      <stop offset=".56" stop-color="#1768F5"/>
-      <stop offset="1" stop-color="#6737D5"/>
-    </linearGradient>
-  </defs>
-  <path d="M365 174C337 130 292 106 239 106C151 106 91 171 91 258C91 346 154 406 239 406C302 406 352 370 372 314V273H258"
-    stroke="url(#glory)" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M105 365C155 337 207 342 256 376C305 342 357 337 407 365L407 410C355 386 304 391 256 425C208 391 157 386 105 410Z" fill="url(#glory)"/>
+  <defs><linearGradient id="gloryGreen" x1="72" y1="68" x2="440" y2="440" gradientUnits="userSpaceOnUse"><stop stop-color="#5B9270"/><stop offset=".52" stop-color="#367653"/><stop offset="1" stop-color="#24563E"/></linearGradient></defs>
+  <path d="M365 174C337 130 292 106 239 106C151 106 91 171 91 258C91 346 154 406 239 406C302 406 352 370 372 314V273H258" stroke="url(#gloryGreen)" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M105 365C155 337 207 342 256 376C305 342 357 337 407 365L407 410C355 386 304 391 256 425C208 391 157 386 105 410Z" fill="url(#gloryGreen)"/>
   <path d="M256 376V425" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity=".9"/>
   <path d="M125 390C169 370 212 376 256 405C300 376 343 370 387 390" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" opacity=".72"/>
 </svg>
