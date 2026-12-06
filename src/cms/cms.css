@@ -3551,87 +3551,20 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
 }
 
 
-/* Public reader: unified page surface, aligned sticky bar and tighter reading rhythm */
-.public-reader {
-  padding-top:0;
-  padding-bottom:max(24px,env(safe-area-inset-bottom));
-  background:var(--navy-bg,#f4f6fa);
-  color:var(--navy-text,#24344b);
-}
-.public-reader .reader-header {
-  position:sticky;
-  top:0;
-  z-index:40;
-  width:100%;
-  margin:0 0 12px;
-  padding:8px 8px 8px 0;
-  border:0;
-  border-bottom:1px solid var(--navy-border,#e2e8f0);
-  border-radius:0;
-  background:var(--navy-bg,#f4f6fa);
-  box-shadow:0 5px 14px rgba(20,35,55,.055);
-  backdrop-filter:blur(16px);
-  -webkit-backdrop-filter:blur(16px);
-}
-.public-reader article {
-  box-sizing:border-box;
-  margin:0;
-  padding:20px;
-  border:1px solid var(--navy-border,#e2e8f0);
-  border-radius:16px;
-  background:var(--navy-surface,#fff);
-  color:var(--navy-text,#24344b);
-  box-shadow:0 5px 20px rgba(25,45,70,.045);
-}
-.public-reader article h1 {
-  margin:4px 0 0;
-  color:var(--navy-text,#24344b);
-  font-size:clamp(24px,5.8vw,30px);
-  line-height:1.25;
-}
-.public-reader .reader-song-tags { margin:0 0 9px; }
-.public-reader .reader-song-meta { margin:7px 0 11px; }
-.public-reader .reader-actions { margin:8px 0 12px; }
-.public-reader .reader-video-frame { margin:0 0 14px; }
-.public-reader article section { margin-top:22px; }
-.public-reader article section:first-of-type { margin-top:18px; }
-.public-reader article section h3 {
-  margin:0 0 9px;
-  color:var(--navy-accent-strong,#315b91);
-  font-size:13px;
-  font-weight:750;
-  letter-spacing:.035em;
-}
-.public-reader article section p {
-  margin:0 0 13px;
-  color:var(--navy-text,#24344b);
-  font-size:var(--reader-lyrics-size,18px);
-  line-height:1.8;
-}
-.public-reader .reader-tools .theme-toggle {
-  background:var(--navy-surface,#fff);
-  border-color:var(--navy-border,#e2e8f0);
-  color:var(--navy-text,#24344b);
-}
-.app-theme[data-theme="dark"] .public-reader .reader-header {
-  box-shadow:0 5px 16px rgba(0,0,0,.2);
-}
-.app-theme[data-theme="dark"] .public-reader article {
-  box-shadow:0 5px 22px rgba(0,0,0,.16);
-}
+/* Public reader: horizontal alignment correction only */
 @media(max-width:520px) {
-  .public-reader { padding-left:14px; padding-right:14px; }
   .public-reader .reader-header {
-    margin:0 0 12px;
-    padding:8px 4px 9px 0;
+    padding-right:0;
+    margin-bottom:10px;
   }
   .public-reader article {
-    padding:17px 16px 20px;
-    border-radius:15px;
+    padding-left:12px;
+    padding-right:12px;
   }
-  .public-reader article section { margin-top:20px; }
-  .public-reader article section p { margin-bottom:12px; }
 }
 @media(max-width:370px) {
-  .public-reader article { padding:15px 13px 18px; }
+  .public-reader article {
+    padding-left:10px;
+    padding-right:10px;
+  }
 }
