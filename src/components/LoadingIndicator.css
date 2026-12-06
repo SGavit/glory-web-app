@@ -66,3 +66,8 @@
     animation-duration: 1.8s;
   }
 }
+
+/* Follow the active Glory theme instead of forcing a light-mode spinner color. */
+.app-theme .glory-loading {
+  color: var(--navy-accent-strong, #52715f);
+}
