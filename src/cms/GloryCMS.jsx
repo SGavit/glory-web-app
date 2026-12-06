@@ -1,7 +1,7 @@
 import React, {useEffect,useState,useCallback,useRef,createContext,useContext} from "react";
 import {createPortal} from "react-dom";
 import {HashRouter,Routes,Route,Navigate,NavLink,Link,useNavigate,useParams,useLocation,useSearchParams} from "react-router-dom";
-import {onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signInWithPopup,signInWithRedirect,getRedirectResult,GoogleAuthProvider,signOut} from "firebase/auth";
+import {onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,signOut} from "firebase/auth";
 import {ref,onValue,get,set,update,push,remove,query,orderByChild,equalTo} from "firebase/database";
 import {normalizeSong as norm,normalizeTaxonomyValue as taxonomyNormalize,taxonomyKey,uniqueTaxonomyValues,mergeTaxonomyOptions,DEFAULT_CATEGORIES,DEFAULT_LANGUAGES} from "./songData";
 import {saveSongToFirebase,allocateNextSongNo} from "./songRepository";
@@ -60,34 +60,17 @@ function getAuthErrorMessage(e){
  };
  return messages[code]||e?.message||"Sign-in failed. Please try again.";
 }
-function isMobileBrowser(){
- const ua=navigator.userAgent||"";
- return /Android|iPhone|iPad|iPod|Mobile/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-}
 function isEmbeddedBrowser(){
  const ua=navigator.userAgent||"";
  return /(FBAN|FBAV|Instagram|Line\/|LinkedInApp|Twitter|TikTok|Snapchat|; wv\)|\bwv\b)/i.test(ua);
 }
 function Login(){
  const {user,role,loading}=useAuth(),[email,E]=useState(""),[password,P]=useState(""),[mode,M]=useState(false),[error,Err]=useState(""),[busy,B]=useState(false);
- const mobile=isMobileBrowser(),embedded=isEmbeddedBrowser();
- useEffect(()=>{
-  let active=true;
-  const completeRedirect=async()=>{
-   try{
-    const result=await getRedirectResult(auth);
-    if(active&&result?.user)Err("");
-   }catch(e){
-    if(active)Err(getAuthErrorMessage(e));
-   }
-  };
-  completeRedirect();
-  return ()=>{active=false;};
- },[]);
+ const embedded=isEmbeddedBrowser();
  if(loading)return <div className="boot">Checking your Glory account…</div>;
  if(user&&can(role,"read"))return <Navigate to="/admin/dashboard" replace/>;
  const run=async fn=>{B(true);Err("");try{await fn();}catch(e){Err(getAuthErrorMessage(e));}finally{B(false);}};
- const googleSignIn=()=>run(()=>mobile?signInWithRedirect(auth,new GoogleAuthProvider()):signInWithPopup(auth,new GoogleAuthProvider()));
+ const googleSignIn=()=>run(()=>signInWithPopup(auth,new GoogleAuthProvider()));
  return <main className="login-screen"><div className="login-theme-toggle"><ThemeToggle/></div><section className="login-art"><img className="login-brand-icon" src={`${process.env.PUBLIC_URL}/glory-logo.svg`} alt="Glory logo" /><span className="eyebrow">GLORY CONTENT STUDIO</span><h1>Every song.<br/>In harmony.</h1><p>A thoughtful workspace for worship lyrics, chords and the people who care for them.</p><small>GLORY · WORSHIP LIBRARY</small></section><section className="login-panel"><div className="login-form"><span className="eyebrow">WELCOME</span><h2>{mode?"Create your account":"Sign in to Glory"}</h2><p className="muted">Use your authorized content account to continue.</p>{user&&!can(role,"read")&&<><div className="error-box" role="alert">You are signed in, but CMS access has not been assigned to this account. Ask a Glory administrator to assign a role.</div><Link className="text-btn" to="/">Return to public library</Link><button type="button" className="text-btn" onClick={()=>signOut(auth)}>Sign out to use another account</button></>}{embedded&&<div className="error-box" role="status">Google sign-in may be blocked inside this in-app browser. Open this page directly in Chrome (Android) or Safari (iPhone/iPad), then try again.</div>}<button className="secondary-btn full" disabled={busy||!!user||embedded} onClick={googleSignIn}>{busy?"Connecting to Google…":"G　Continue with Google"}</button>{error&&<p className="error-box" role="alert">{error}</p>}<div className="or">or use email</div><form onSubmit={e=>{e.preventDefault();run(()=>mode?createUserWithEmailAndPassword(auth,email,password):signInWithEmailAndPassword(auth,email,password));}}><label>Email<input type="email" value={email} onChange={e=>E(e.target.value)} required/></label><label>Password<input type="password" value={password} onChange={e=>P(e.target.value)} minLength="6" required/></label><button className="primary-btn full" disabled={busy||!!user}>{busy?"Please wait…":mode?"Create account":"Sign in"}</button></form><button className="text-btn" disabled={busy||!!user} onClick={()=>M(!mode)}>{mode?"Already registered? Sign in":"Create account"}</button><small className="tiny-note">Account creation does not grant CMS access. An administrator must assign a role.</small></div></section></main>;
 }
 function Guard({permission="read",children}){const {user,role,loading}=useAuth();if(loading)return <div className="boot">Loading Glory…</div>;if(!user)return <Navigate to="/login" replace/>;if(!can(role,permission))return <div className="denied"><h2>CMS access not assigned</h2><p>Your account is still signed in. You can continue using the public Glory library.</p><Link className="primary-btn" to="/">Return to public library</Link></div>;return children;}
