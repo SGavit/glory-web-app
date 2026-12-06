@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getDatabase, ref, get } from "firebase/database";
-import { Container, Spinner, Card, Button } from "react-bootstrap";
+import { Container, Card, Button } from "react-bootstrap";
+import LoadingIndicator from "./components/LoadingIndicator";
 import { Link } from "react-router-dom";
 import { FaEdit } from "react-icons/fa"; // Import the Edit Icon
 import Tab from 'react-bootstrap/Tab';
@@ -10,29 +11,53 @@ import Tabs from 'react-bootstrap/Tabs';
 function SongDetails() {
   const { id } = useParams(); // Extract the song ID from the URL
   const [song, setSong] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
+    let active = true;
+    setSong(null);
+    setLoadError("");
+    setLoading(true);
+
     const db = getDatabase();
     const songRef = ref(db, `songs/${id}`);
 
     get(songRef)
       .then((snapshot) => {
+        if (!active) return;
         if (snapshot.exists()) {
           setSong(snapshot.val());
         } else {
-          console.error("Song not found.");
+          setLoadError("Song not found.");
         }
       })
       .catch((error) => {
         console.error("Error fetching song:", error);
+        if (active) setLoadError("Could not load this song. Please try again.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
+
+    return () => {
+      active = false;
+    };
   }, [id]);
 
-  if (!song) {
+  if (loading) {
+    return (
+      <Container className="mt-5">
+        <LoadingIndicator label="Loading song…" className="glory-loading--reader" />
+      </Container>
+    );
+  }
+
+  if (loadError || !song) {
     return (
       <Container className="text-center mt-5">
-        <Spinner animation="border" role="status" />
-        <p>Loading song details...</p>
+        <p role="alert">{loadError || "Song not found."}</p>
+        <Link to="/">Return to the song library</Link>
       </Container>
     );
   }
