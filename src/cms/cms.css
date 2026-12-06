@@ -4159,3 +4159,18 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   .public .public-brand-copy b { font-size:16px; }
   .public .public-brand-copy small { font-size:8px; letter-spacing:1px; }
 }
+
+
+/* Glory brand lockup: website-native green palette, both public themes */
+.public .public-brand-light { color:#193B29; }
+.public .public-brand-light .public-brand-copy small { color:#64836D; }
+.public .public-brand-dark { color:#E8EEF7; }
+.public .public-brand-dark .public-brand-copy small { color:#A5B3C8; }
+.public .public-brand:hover { color:var(--green,#286B52); }
+.shell .brand .cms-brand-icon { width:40px; height:40px; flex:0 0 40px; object-fit:contain; }
+.login-brand-icon { width:80px; height:80px; object-fit:contain; }
+@media(max-width:560px) {
+  .public .public-brand-icon { width:36px; height:36px; flex-basis:36px; }
+  .public .public-brand-copy b { font-size:16px; }
+  .public .public-brand-copy small { font-size:8px; letter-spacing:1px; }
+}
