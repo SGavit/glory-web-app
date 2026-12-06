@@ -4105,3 +4105,57 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
     font-weight: 650;
   }
 }
+
+
+/* Final Glory brand lockup refinement */
+.public .public-brand {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-height:42px;
+}
+.public .public-brand-icon {
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  object-fit:contain;
+  border-radius:0;
+}
+.public .public-brand-copy {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:2px;
+  line-height:1;
+}
+.public .public-brand-copy b {
+  font-size:18px;
+  line-height:1.05;
+  font-weight:800;
+  letter-spacing:-.55px;
+}
+.public .public-brand-copy small {
+  font-size:9px;
+  line-height:1.2;
+  font-weight:650;
+  letter-spacing:1.15px;
+}
+.shell .cms-brand-icon {
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  object-fit:contain;
+  border-radius:0;
+}
+.login-brand-icon {
+  width:80px;
+  height:80px;
+  object-fit:contain;
+  border-radius:0;
+}
+@media(max-width:560px) {
+  .public .public-brand { gap:8px; min-height:36px; }
+  .public .public-brand-icon { width:36px; height:36px; flex-basis:36px; }
+  .public .public-brand-copy b { font-size:16px; }
+  .public .public-brand-copy small { font-size:8px; letter-spacing:1px; }
+}
