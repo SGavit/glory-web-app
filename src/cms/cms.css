@@ -3749,3 +3749,49 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
     margin-left:auto;
   }
 }
+
+
+/* Public Library theme control: icon-only, consistent touch target */
+.public .public-header-links .public-theme-toggle {
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 44px;
+  width:44px;
+  min-width:44px;
+  height:44px;
+  min-height:44px;
+  padding:0;
+  border:1px solid var(--public-control-border, #dce5df);
+  border-radius:10px;
+  background:var(--public-control-bg, #fff);
+  color:var(--public-control-fg, #344b3c);
+  cursor:pointer;
+  line-height:1;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease;
+}
+.public .public-header-links .public-theme-toggle svg {
+  display:block;
+  width:18px;
+  height:18px;
+  flex:none;
+}
+.public .public-header-links .public-theme-toggle:hover {
+  background:var(--public-control-hover, #f1f6f2);
+  border-color:var(--public-control-border-hover, #b8cbbd);
+}
+.public .public-header-links .public-theme-toggle:focus-visible {
+  outline:2px solid var(--public-focus, #477b5a);
+  outline-offset:2px;
+}
+@media(max-width:600px) {
+  .public .public-header-links .public-theme-toggle {
+    flex-basis:44px;
+    width:44px;
+    min-width:44px;
+    height:44px;
+    min-height:44px;
+    padding:0;
+  }
+}
