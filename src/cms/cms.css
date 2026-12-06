@@ -3181,3 +3181,138 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   .public .public-controls.filters-open { grid-template-columns:minmax(0,1fr); }
   .public .public-controls.filters-open .public-filter:nth-child(3) { grid-column:auto; }
 }
+
+ 
+/* Letter browsing accessibility and mobile refinements */
+.public .letter-browser-head small,
+.public .letter-hint,
+.public .library-heading p,
+.public .song-card-main small {
+  font-size:13px;
+  line-height:1.5;
+}
+.public .letter-hint { color:var(--navy-muted,#66758a); }
+.public .letter-hint button { font-size:13px; }
+.public .letter-browser .script-switch button {
+  min-height:44px;
+  padding:9px 14px;
+  font-size:13px;
+  font-weight:650;
+}
+.public .letter-browser .script-switch button.active {
+  background:#315d91!important;
+  color:#fff!important;
+  border:1px solid #7da6d8!important;
+  box-shadow:0 2px 8px rgba(12,35,62,.2)!important;
+}
+.public .letter-list button:disabled {
+  opacity:.62!important;
+  color:var(--navy-muted,#8795a8)!important;
+  background:var(--navy-surface-soft,#e8edf4)!important;
+  border-color:var(--navy-border,#d2dbe7)!important;
+}
+.public .selected-letter-chip {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  min-height:42px;
+  margin-top:12px;
+  padding:4px 6px 4px 14px;
+  border:1px solid var(--navy-accent,#527cac);
+  border-radius:999px;
+  background:var(--navy-accent-soft,#dce9f8);
+  color:var(--navy-text,#19324f);
+  font-size:16px;
+  font-weight:750;
+}
+.public .selected-letter-chip button {
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  border:0;
+  border-radius:50%;
+  background:var(--navy-accent,#315d91);
+  color:#fff;
+  font-size:20px;
+  line-height:1;
+  cursor:pointer;
+}
+.public .public-filter-toggle {
+  justify-content:flex-start;
+  font-size:13px;
+}
+.public .filter-count {
+  display:inline-grid;
+  place-items:center;
+  min-width:22px;
+  height:22px;
+  padding:0 6px;
+  border-radius:999px;
+  background:#315d91;
+  color:#fff;
+  font-size:11px;
+  font-weight:750;
+}
+.public .filter-toggle-chevron { margin-left:auto; font-size:20px; line-height:1; }
+.public .song-card-arrow {
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:36px;
+  color:var(--navy-text,#dce8f8)!important;
+  font-size:27px!important;
+  font-weight:400;
+  line-height:1;
+}
+.public .public-song-thumbnail[data-tone="prayer"] { background:linear-gradient(145deg,#3b315c,#18243c); }
+.public .public-song-thumbnail[data-tone="worship"] { background:linear-gradient(145deg,#244b68,#14273e); }
+.public .public-song-thumbnail[data-tone="regional"] { background:linear-gradient(145deg,#4b3b32,#242b3b); }
+.public .public-song-thumbnail[data-tone="english"] { background:linear-gradient(145deg,#28524e,#172e3b); }
+.public .public-song-thumbnail[data-tone="default"] { background:linear-gradient(145deg,#34465d,#17273b); }
+@media(max-width:600px) {
+  .public .letter-list {
+    display:grid!important;
+    grid-template-columns:repeat(7,minmax(40px,1fr));
+    gap:7px!important;
+    width:100%;
+    max-width:100%;
+    overflow:visible!important;
+  }
+  .public .letter-list button {
+    display:grid;
+    place-items:center;
+    min-width:0!important;
+    min-height:44px!important;
+    width:100%;
+    padding:4px 2px!important;
+    font-size:16px!important;
+    font-weight:650;
+    border-radius:9px;
+  }
+  .public .letter-browser-head small,
+  .public .letter-hint,
+  .public .library-heading p,
+  .public .song-card-main small {
+    font-size:13px!important;
+    color:var(--navy-muted,#aebbd0)!important;
+  }
+  .public .letter-browser .script-switch button {
+    min-height:46px;
+    font-size:14px;
+    font-weight:650;
+  }
+  .public .letter-browser .script-switch button.active {
+    background:#315d91!important;
+    color:#fff!important;
+    border-color:#86addb!important;
+  }
+  .public .letter-browser.has-selection { padding-bottom:12px; }
+  .public .selected-letter-chip { margin-top:12px; min-height:44px; }
+  .public .selected-letter-chip button { width:36px; height:36px; }
+  .public .public-results-head { scroll-margin-top:14px; }
+  .public .song-card-arrow { width:34px; height:42px; font-size:30px!important; }
+}
+@media(max-width:380px) {
+  .public .letter-list { grid-template-columns:repeat(6,minmax(40px,1fr)); }
+}
