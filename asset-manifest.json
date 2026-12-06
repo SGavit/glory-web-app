@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/glory-web-app/static/css/main.79fd7aee.css",
-    "main.js": "/glory-web-app/static/js/main.590c255e.js",
+    "main.css": "/glory-web-app/static/css/main.f1657d8c.css",
+    "main.js": "/glory-web-app/static/js/main.df72d303.js",
     "static/js/488.2338ad5c.chunk.js": "/glory-web-app/static/js/488.2338ad5c.chunk.js",
     "index.html": "/glory-web-app/index.html",
-    "main.79fd7aee.css.map": "/glory-web-app/static/css/main.79fd7aee.css.map",
-    "main.590c255e.js.map": "/glory-web-app/static/js/main.590c255e.js.map",
+    "main.f1657d8c.css.map": "/glory-web-app/static/css/main.f1657d8c.css.map",
+    "main.df72d303.js.map": "/glory-web-app/static/js/main.df72d303.js.map",
     "488.2338ad5c.chunk.js.map": "/glory-web-app/static/js/488.2338ad5c.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.79fd7aee.css",
-    "static/js/main.590c255e.js"
+    "static/css/main.f1657d8c.css",
+    "static/js/main.df72d303.js"
   ]
 }
