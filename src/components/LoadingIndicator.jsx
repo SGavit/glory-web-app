@@ -14,7 +14,7 @@ export default function LoadingIndicator({
     <div className={`glory-loading ${className}`.trim()} role="status" aria-live="polite">
       <span className={`glory-loading-spinner glory-loading-spinner--${size}`} aria-hidden="true" />
       {label ? <span className="glory-loading-label">{label}</span> : null}
-      <span className="visually-hidden">{label || "Loading"}</span>
+      {!label ? <span className="visually-hidden">Loading</span> : null}
     </div>
   );
 }
