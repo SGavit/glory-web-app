@@ -3426,7 +3426,8 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
 .public-reader {
   box-sizing:border-box;
   width:100%;
-  max-width:100%;
+  max-width:800px;
+  margin:0 auto;
   overflow-x:clip;
   color:var(--navy-text,#17283e);
 }
