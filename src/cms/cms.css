@@ -2576,3 +2576,27 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
 .public-youtube-player{width:100%;margin:22px 0 28px}
 .public-youtube-frame{border-radius:14px;box-shadow:0 12px 30px rgba(20,35,55,.12)}
 @media(max-width:767px){.public-youtube-player{margin:18px 0 22px}.public-youtube-frame{border-radius:10px}}
+
+
+/* YouTube thumbnails in song lists */
+.cms-song-identity{display:flex;align-items:center;gap:11px;min-width:0}
+.cms-song-thumbnail,.cms-song-thumbnail-fallback{width:76px;height:48px;flex:none;border-radius:7px;object-fit:cover;background:var(--cms-subtle,#edf2f7)}
+.cms-song-thumbnail-fallback{display:grid;place-items:center;color:var(--cms-muted,#718096);font-size:20px}
+.cms-song-copy{display:flex;flex-direction:column;min-width:0;gap:3px}
+.cms-song-copy>b,.cms-song-copy>small{min-width:0;overflow-wrap:anywhere}
+.public-song-thumbnail{width:104px;height:64px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:9px;background:#e8edf2}
+.public-song-thumbnail img{width:100%;height:100%;display:block;object-fit:cover}
+.public-song-thumbnail-fallback,.public-song-thumbnail.is-fallback::after{color:#64748b;font-size:23px}
+.public-song-thumbnail.is-fallback::after{content:"♫"}
+.public .public-song-card{display:flex;align-items:center;gap:14px}
+.public .public-song-card .song-card-main{flex:1;min-width:0}
+.public .public-song-card .song-card-main>b{display:block;overflow-wrap:anywhere}
+@media(max-width:767px){
+ .cms-song-identity{gap:8px}
+ .cms-song-thumbnail,.cms-song-thumbnail-fallback{width:64px;height:42px}
+ .public-song-thumbnail{width:88px;height:56px}
+ .public .public-song-card{gap:10px}
+}
+@media(max-width:380px){
+ .public-song-thumbnail{width:76px;height:50px}
+}
