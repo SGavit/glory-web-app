@@ -3571,7 +3571,7 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
 }
 
 
-/* Public song reader toolbar — branded, aligned reader navigation */
+/* Public song reader toolbar — contextual navigation and reading preferences */
 .public-reader .reader-header {
   display:flex;
   align-items:center;
@@ -3579,57 +3579,15 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   gap:16px;
   min-height:58px;
 }
-.public-reader .reader-brand-group {
-  display:flex;
-  align-items:center;
-  flex:0 1 auto;
-  min-width:0;
-  gap:14px;
-}
-.public-reader .reader-brand {
-  display:inline-flex;
-  align-items:center;
-  flex:0 0 auto;
-  min-width:0;
-  gap:9px;
-  color:var(--navy-text,#24344b);
-  text-decoration:none;
-}
-.public-reader .reader-brand img {
-  display:block;
-  width:34px;
-  height:34px;
-  flex:none;
-  object-fit:contain;
-  border-radius:8px;
-}
-.public-reader .reader-brand span {
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-  line-height:1.05;
-}
-.public-reader .reader-brand b {
-  color:inherit;
-  font-size:15px;
-  font-weight:800;
-  letter-spacing:-.02em;
-}
-.public-reader .reader-brand small {
-  color:var(--navy-muted,#718096);
-  font-size:10px;
-  font-weight:600;
-  letter-spacing:.025em;
-}
 .public-reader .reader-back {
   display:inline-flex;
   align-items:center;
-  min-height:36px;
-  padding:0 10px;
+  min-height:40px;
+  padding:0 12px;
   border:1px solid var(--navy-border,#e2e8f0);
   border-radius:9px;
   color:var(--navy-text,#24344b);
-  font-size:12px;
+  font-size:13px;
   font-weight:650;
   text-decoration:none;
   white-space:nowrap;
@@ -3638,28 +3596,25 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   background:var(--navy-surface-soft,#edf1f6);
 }
 .public-reader .reader-tools {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
   flex:0 0 auto;
+  gap:6px;
 }
 @media(max-width:520px) {
   .public-reader .reader-header {
     min-height:56px;
     gap:8px;
   }
-  .public-reader .reader-brand-group { gap:8px; }
-  .public-reader .reader-brand img { width:30px; height:30px; }
-  .public-reader .reader-brand b { font-size:14px; }
-  .public-reader .reader-brand small { font-size:9px; }
   .public-reader .reader-back {
-    min-height:34px;
-    padding:0 8px;
-    font-size:11px;
+    min-height:40px;
+    padding:0 10px;
+    font-size:12px;
   }
 }
 @media(max-width:390px) {
-  .public-reader .reader-brand-group { gap:6px; }
-  .public-reader .reader-brand { gap:6px; }
-  .public-reader .reader-brand img { width:27px; height:27px; }
-  .public-reader .reader-brand small { display:none; }
-  .public-reader .reader-back { padding:0 6px; }
+  .public-reader .reader-header { gap:6px; }
+  .public-reader .reader-back { padding:0 8px; }
   .public-reader .reader-tools { gap:4px; }
 }
