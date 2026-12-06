@@ -3618,3 +3618,51 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   .public-reader .reader-back { padding:0 8px; }
   .public-reader .reader-tools { gap:4px; }
 }
+
+
+/* Reader toolbar: share the lyrics column's responsive alignment */
+.public-reader .reader-header {
+  width:100%;
+  max-width:760px;
+  margin:0 auto 12px;
+  padding:0;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.public-reader .reader-back {
+  flex:0 1 auto;
+  min-width:0;
+}
+.public-reader .reader-tools {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex:0 1 auto;
+  min-width:0;
+  flex-wrap:wrap;
+  gap:6px;
+}
+@media(max-width:520px) {
+  .public-reader .reader-header {
+    width:100%;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .public-reader .reader-tools {
+    gap:5px;
+  }
+}
+@media(max-width:390px) {
+  .public-reader .reader-header {
+    flex-wrap:wrap;
+  }
+  .public-reader .reader-back {
+    margin-right:auto;
+  }
+  .public-reader .reader-tools {
+    margin-left:auto;
+  }
+}
