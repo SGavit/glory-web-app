@@ -3892,3 +3892,43 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   border-color: #7898C2;
   background: #263A58;
 }
+
+
+/* CMS dark-mode loading and access states. */
+.app-theme .shell .boot,
+.app-theme .boot {
+  background: var(--navy-bg) !important;
+  color: var(--navy-muted) !important;
+}
+.app-theme .shell .boot .glory-loading,
+.app-theme .boot .glory-loading {
+  color: var(--navy-accent-strong) !important;
+}
+.app-theme .shell .denied,
+.app-theme .denied {
+  background: var(--navy-surface) !important;
+  border-color: var(--navy-border) !important;
+  color: var(--navy-text) !important;
+  box-shadow: var(--navy-shadow) !important;
+}
+.app-theme .denied p {
+  color: var(--navy-muted) !important;
+}
+.app-theme .shell .theme-toggle {
+  border-color: var(--navy-border);
+  background: var(--navy-surface-soft);
+  color: var(--navy-text);
+}
+.app-theme .shell .theme-toggle:hover {
+  border-color: var(--navy-accent);
+  background: var(--navy-accent-soft);
+}
+.app-theme[data-theme="dark"] .shell .theme-toggle {
+  border-color: #40536D;
+  background: #1E2C42;
+  color: #E8EEF7;
+}
+.app-theme[data-theme="dark"] .shell .theme-toggle:hover {
+  border-color: #7898C2;
+  background: #263A58;
+}
