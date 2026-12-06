@@ -3795,3 +3795,29 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
     padding:0;
   }
 }
+
+
+/* Shared theme-toggle icon: identical geometry and optical alignment everywhere */
+.app-theme .theme-toggle > svg,
+.app-theme .public-theme-toggle > svg {
+  display:block;
+  width:18px;
+  height:18px;
+  flex:0 0 18px;
+  stroke:currentColor;
+}
+.app-theme .theme-toggle,
+.app-theme .public-theme-toggle {
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.app-theme .reader-tools .reader-theme-toggle > svg {
+  width:18px;
+  height:18px;
+}
+.app-theme .theme-toggle:focus-visible,
+.app-theme .public-theme-toggle:focus-visible {
+  outline:2px solid var(--cms-accent,#477b5a);
+  outline-offset:2px;
+}
