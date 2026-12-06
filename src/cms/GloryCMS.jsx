@@ -350,7 +350,8 @@ function PublicHome(){
  },[]);
  const [language,setLanguage]=useState("ALL"),[category,setCategory]=useState("ALL"),[sort,setSort]=useState("title"),[letter,setLetter]=useState(""),[visibleCount,setVisibleCount]=useState(12);
  const resultsRef=useRef(null);
- const activeFilterCount=(language!=="ALL"?1:0)+(category!=="ALL"?1:0)+(sort!=="title"?1:0)+(queryText.trim()?1:0)+(letter?1:0);\n useEffect(()=>{if(letter)resultsRef.current?.scrollIntoView({behavior:"smooth",block:"start"});},[letter]);
+ const activeFilterCount=(language!=="ALL"?1:0)+(category!=="ALL"?1:0)+(sort!=="title"?1:0)+(queryText.trim()?1:0)+(letter?1:0);
+ useEffect(()=>{if(letter)resultsRef.current?.scrollIntoView({behavior:"smooth",block:"start"});},[letter]);
  const allSongs=Object.entries(s||{}).map(([id,v])=>norm(id,v));
  const languages=mergeTaxonomyOptions(DEFAULT_LANGUAGES,config?.languages,allSongs.map(x=>x.songLanguage));
  const categories=mergeTaxonomyOptions(DEFAULT_CATEGORIES,config?.categories,allSongs.map(x=>x.songCategory));
