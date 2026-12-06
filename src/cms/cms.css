@@ -3420,3 +3420,132 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   .public-reader article h1 { font-size:clamp(23px,6vw,29px); line-height:1.2; }
   .public-reader article section p { line-height:1.78; }
 }
+
+
+/* Public song reader — final compact mobile controls and theme alignment */
+.public-reader {
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+  color:var(--navy-text,#17283e);
+}
+.public-reader .reader-header {
+  box-sizing:border-box;
+  width:100%;
+  max-width:100%;
+  margin:0 0 12px;
+  padding:8px 8px 8px 0;
+  flex-wrap:wrap;
+  background:var(--navy-bg,#f4f6fa);
+  box-shadow:0 4px 14px rgba(12,25,42,.09);
+  border-bottom:1px solid var(--navy-border,rgba(90,110,135,.2));
+}
+.public-reader .reader-back {
+  flex:0 1 auto;
+  min-width:0;
+  max-width:100%;
+}
+.public-reader .reader-tools {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex:0 1 auto;
+  min-width:0;
+  max-width:100%;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.public-reader .reader-size-btn {
+  flex:0 0 44px;
+}
+.public-reader .reader-size-value {
+  font-size:13px;
+}
+.public-reader .reader-tools .theme-toggle {
+  flex:0 0 auto;
+  min-width:64px;
+  min-height:44px;
+  padding:0 10px;
+  gap:6px;
+}
+.public-reader .reader-tools .theme-toggle small {
+  font-size:14px;
+  font-weight:700;
+}
+.public-reader .reader-song-meta {
+  margin:8px 0 12px;
+  color:var(--navy-text,#26364b);
+  font-size:14px;
+  font-weight:650;
+}
+.public-reader .reader-actions {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:8px 0 14px;
+}
+.public-reader .reader-actions button,
+.public-reader .reader-watch-toggle {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 1 auto;
+  width:auto;
+  min-width:0;
+  min-height:40px;
+  padding:0 11px;
+  white-space:nowrap;
+  gap:6px;
+}
+.public-reader .reader-actions button.is-favorite {
+  border-color:var(--navy-accent,#527cac);
+  background:var(--navy-accent-soft,#e7eff9);
+  color:var(--navy-accent-strong,#244d7a);
+}
+.public-reader .reader-video-frame {
+  margin:0 0 16px;
+}
+.public-reader .reader-video-frame .public-youtube-frame {
+  margin-top:0;
+}
+@media(max-width:520px) {
+  .public-reader { padding-left:14px; padding-right:14px; }
+  .public-reader .reader-header {
+    margin:0 0 10px;
+    padding:8px 8px 8px 0;
+    gap:8px;
+  }
+  .public-reader .reader-back {
+    min-height:42px;
+    padding:0 10px;
+    font-size:12px;
+  }
+  .public-reader .reader-tools {
+    gap:5px;
+  }
+  .public-reader .reader-tools .theme-toggle {
+    min-width:62px;
+    min-height:44px;
+    padding:0 8px;
+  }
+  .public-reader .reader-tools .theme-toggle small { font-size:14px; }
+  .public-reader .reader-actions { gap:6px; margin:8px 0 12px; }
+  .public-reader .reader-actions button,
+  .public-reader .reader-watch-toggle {
+    min-height:40px;
+    padding:0 10px;
+    font-size:12px;
+  }
+}
+@media(max-width:370px) {
+  .public-reader .reader-header { align-items:flex-start; }
+  .public-reader .reader-tools {
+    flex:1 1 100%;
+    justify-content:flex-end;
+  }
+  .public-reader .reader-back { margin-right:auto; }
+  .public-reader .reader-actions button,
+  .public-reader .reader-watch-toggle { padding:0 8px; }
+}
