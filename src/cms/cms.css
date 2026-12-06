@@ -3932,3 +3932,88 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   border-color: #7898C2;
   background: #263A58;
 }
+
+/* Public song reader: bind every reading control and surface to the active theme. */
+.app-theme .public-reader {
+  --reader-surface:var(--navy-surface);
+  --reader-border:var(--navy-border);
+  --reader-text:var(--navy-text);
+  --reader-muted:var(--navy-muted);
+  --line:var(--navy-border);
+  --surface:var(--navy-surface);
+  --text:var(--navy-text);
+  --muted:var(--navy-muted);
+  background:var(--navy-bg)!important;
+  color:var(--navy-text)!important;
+}
+.app-theme .public-reader .reader-header {
+  background:var(--navy-bg)!important;
+  border-color:var(--navy-border)!important;
+  color:var(--navy-text)!important;
+}
+.app-theme .public-reader article {
+  background:var(--navy-surface)!important;
+  border-color:var(--navy-border)!important;
+  color:var(--navy-text)!important;
+}
+.app-theme .public-reader .reader-size-btn,
+.app-theme .public-reader .reader-actions button,
+.app-theme .public-reader .reader-watch-toggle {
+  background:var(--navy-surface-soft)!important;
+  border-color:var(--navy-border)!important;
+  color:var(--navy-text)!important;
+}
+.app-theme .public-reader .reader-size-btn:hover,
+.app-theme .public-reader .reader-actions button:hover,
+.app-theme .public-reader .reader-watch-toggle:hover {
+  background:var(--navy-table)!important;
+  border-color:var(--navy-accent)!important;
+}
+.app-theme .public-reader .reader-actions button.is-favorite {
+  background:var(--navy-accent-soft)!important;
+  border-color:var(--navy-accent)!important;
+  color:var(--navy-accent-strong)!important;
+}
+.app-theme .public-reader .reader-icon-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 42px;
+  width:42px;
+  min-width:42px;
+  height:42px;
+  min-height:42px;
+  padding:0;
+  border:1px solid var(--navy-border);
+  border-radius:10px;
+  cursor:pointer;
+}
+.app-theme .public-reader .reader-icon-button svg {
+  display:block;
+  width:19px;
+  height:19px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.app-theme .public-reader .reader-icon-button.is-favorite svg path {
+  fill:currentColor;
+}
+.app-theme .public-reader .reader-icon-button:focus-visible,
+.app-theme .public-reader .reader-size-btn:focus-visible,
+.app-theme .public-reader .reader-watch-toggle:focus-visible {
+  outline:2px solid var(--navy-accent);
+  outline-offset:2px;
+}
+@media(max-width:520px) {
+  .app-theme .public-reader .reader-icon-button {
+    flex-basis:42px;
+    width:42px;
+    min-width:42px;
+    height:42px;
+    min-height:42px;
+  }
+}
+
