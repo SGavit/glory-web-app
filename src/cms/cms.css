@@ -3666,3 +3666,73 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
     margin-left:auto;
   }
 }
+
+/* Public reader: full-width navigation, centered reading content */
+.public-reader {
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0 0 32px;
+  box-sizing:border-box;
+}
+.public-reader .reader-header {
+  position:sticky;
+  top:0;
+  z-index:30;
+  width:100%;
+  max-width:none;
+  min-height:64px;
+  margin:0 0 24px;
+  padding:10px 32px;
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--navy-border,rgba(90,110,135,.2));
+  background:var(--navy-bg,#f4f6fa);
+  box-shadow:0 3px 12px rgba(12,25,42,.07);
+}
+.public-reader article {
+  width:100%;
+  max-width:800px;
+  margin:0 auto;
+  box-sizing:border-box;
+}
+.public-reader .reader-back {
+  flex:0 1 auto;
+  margin-right:auto;
+}
+.public-reader .reader-tools {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex:0 1 auto;
+  min-width:0;
+  margin-left:auto;
+  flex-wrap:wrap;
+  gap:6px;
+}
+@media(max-width:600px) {
+  .public-reader .reader-header {
+    min-height:58px;
+    margin-bottom:16px;
+    padding:8px 16px;
+    gap:8px;
+  }
+  .public-reader article {
+    width:calc(100% - 28px);
+  }
+}
+@media(max-width:390px) {
+  .public-reader .reader-header {
+    align-items:flex-start;
+  }
+  .public-reader .reader-back {
+    margin-right:auto;
+  }
+  .public-reader .reader-tools {
+    margin-left:auto;
+  }
+}
