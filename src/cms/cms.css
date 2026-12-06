@@ -2897,3 +2897,126 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   .public .public-controls { padding: 10px; gap: 8px; }
   .public .public-song-thumbnail { width: 72px; height: 48px; }
 }
+
+ 
+/* Final mobile hierarchy correction — no dashboard-like filter card */
+@media (max-width: 600px) {
+  .public .hero {
+    min-height: 0;
+    padding-top: 27px;
+    padding-bottom: 20px;
+    border-radius: 15px;
+  }
+  .public .hero-kicker { margin-bottom: 10px; }
+  .public .hero h1 { font-size: clamp(29px, 7.8vw, 35px); line-height: 1.08; }
+  .public .hero > p { margin-top: 9px; font-size: 12px; }
+  .public .public-search { margin-top: 17px; height: 46px; min-height: 46px; }
+  .public .hero-meta { margin-top: 11px; font-size: 8px; }
+
+  .public .library { margin-top: 23px; }
+  .public .library-heading {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 13px;
+    text-align: left;
+  }
+  .public .library-heading > div {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+  }
+  .public .library-heading .section-kicker { margin-bottom: 6px; }
+  .public .library-heading h2 {
+    margin: 0;
+    text-align: left;
+    font-size: clamp(21px, 5.8vw, 25px);
+    line-height: 1.15;
+    letter-spacing: -.6px;
+  }
+  .public .library-heading p {
+    margin-top: 5px;
+    text-align: left;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .public .library-count {
+    align-self: flex-start;
+    margin: 19px 0 0;
+    min-height: 27px;
+    padding: 0 9px;
+    font-size: 9px;
+  }
+
+  .public .public-tabs {
+    min-height: 43px;
+    padding: 3px;
+    margin-bottom: 11px;
+    border-radius: 10px;
+  }
+  .public .public-tabs button {
+    min-height: 35px;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .public .public-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 9px 10px;
+    margin: 0 0 11px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .public .public-filter { gap: 4px; }
+  .public .public-filter span { font-size: 9px; }
+  .public .public-filter select {
+    min-height: 38px;
+    height: 38px;
+    padding-left: 9px;
+    padding-right: 24px;
+    font-size: 10px;
+    border-radius: 8px;
+  }
+  .public .public-filter:nth-child(3) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 52px minmax(0,1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .public .public-filter:nth-child(3) span { white-space: nowrap; }
+  .public .clear-filters { grid-column: 1 / -1; }
+
+  .public .public-results-head {
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-top: 9px;
+    border-top: 1px solid rgba(128,157,192,.18);
+  }
+  .public .public-song-card {
+    min-height: 62px;
+    padding: 8px;
+    gap: 9px;
+    border-radius: 10px;
+  }
+  .public .public-song-thumbnail {
+    width: 68px;
+    height: 46px;
+    border-radius: 7px;
+  }
+  .public .song-card-main { gap: 3px; }
+  .public .song-card-main b { font-size: 12px; }
+  .public .song-card-main small { font-size: 9px; }
+}
+@media (max-width: 380px) {
+  .public .library-heading h2 { font-size: 21px; }
+  .public .library-heading p { max-width: 220px; }
+  .public .library-count { padding: 0 7px; font-size: 8px; }
+  .public .public-filter:nth-child(3) { grid-template-columns: 46px minmax(0,1fr); }
+}
