@@ -3858,3 +3858,37 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
     border-color: rgba(220, 235, 255, 0.38) !important;
   }
 }
+
+
+/* Public dark-mode corrections: keep loading surfaces and theme control in sync. */
+.app-theme .public .public-loading {
+  border-color: var(--navy-border) !important;
+  background: var(--navy-surface) !important;
+  color: var(--navy-muted) !important;
+}
+.app-theme .public .public-loading .glory-loading {
+  color: var(--navy-accent-strong) !important;
+}
+.app-theme .public-reader {
+  min-height: 100vh;
+  background: var(--navy-bg);
+  color: var(--navy-text);
+}
+.app-theme .public .public-header-links .public-theme-toggle {
+  border-color: var(--navy-border);
+  background: var(--navy-surface);
+  color: var(--navy-text);
+}
+.app-theme .public .public-header-links .public-theme-toggle:hover {
+  border-color: var(--navy-accent);
+  background: var(--navy-surface-soft);
+}
+.app-theme[data-theme="dark"] .public .public-header-links .public-theme-toggle {
+  border-color: #40536D;
+  background: #1E2C42;
+  color: #E8EEF7;
+}
+.app-theme[data-theme="dark"] .public .public-header-links .public-theme-toggle:hover {
+  border-color: #7898C2;
+  background: #263A58;
+}
