@@ -332,7 +332,7 @@ function DailyVerses(){
 }
 
 function Settings(){const {value:s}=useData("songs"),{value:d,error}=useData("dailyVerses");const verses=Object.values(d||{}),active=verses.filter(x=>x?.active===true).length;return <><Heading title="System settings" sub="Firebase-backed content health and configuration."/><div className="stats">{[["Firebase project","glory-68505"],["Song records",Object.keys(s||{}).length],["Active daily verses",active],["Connection","Live"]].map(x=><div className="stat" key={x[0]}><small>{x[0]}</small><strong>{x[1]}</strong></div>)}</div><section className="panel editor daily"><h3>Daily Verse collection</h3><p className="hint">Daily scripture content is managed in the dedicated multilingual collection. The legacy /dailyVerse node is left untouched for rollback compatibility.</p>{error&&<p className="error-box">{error}</p>}<p><b>{verses.length}</b> total verses · <b>{active}</b> active in rotation</p><Link className="primary-btn" to="/admin/daily-verses">Manage Daily Verses →</Link></section><p className="notice">CMS does not change Firebase rules or Cloud Functions. Verify least-privilege rules for all managed RTDB paths before production.</p></>;}
-const DEVANAGARI_LETTERS=["अ","आ","इ","ई","उ","ऊ","ए","ऐ","ओ","औ","क","ख","ग","घ","ङ","च","छ","ज","झ","ञ","ट","ठ","ड","ढ","ण","त","थ","द","ध","न","प","फ","ब","भ","म","य","र","ल","व","श","ष","स","ह"];
+const DEVANAGARI_LETTERS=["अ","आ","इ","ई","उ","ऊ","ऋ","ए","ऐ","ओ","औ","क","ख","ग","घ","ङ","च","छ","ज","झ","ञ","ट","ठ","ड","ढ","ण","त","थ","द","ध","न","प","फ","ब","भ","म","य","र","ल","ळ","व","श","ष","स","ह","क्ष","ज्ञ"];
 const ENGLISH_LETTERS="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 function PublicHome(){
  const {theme}=useTheme();
@@ -348,11 +348,11 @@ function PublicHome(){
   window.addEventListener("keydown",focusSearch);
   return ()=>window.removeEventListener("keydown",focusSearch);
  },[]);
- const [language,setLanguage]=useState("ALL"),[category,setCategory]=useState("ALL"),[sort,setSort]=useState("title"),[letter,setLetter]=useState(""),[visibleCount,setVisibleCount]=useState(12);
+ const [language,setLanguage]=useState("ALL"),[category,setCategory]=useState("ALL"),[sort,setSort]=useState("title"),[letter,setLetter]=useState(""),[visibleCount,setVisibleCount]=useState(12);\n const resultsRef=useRef(null);\n const activeFilterCount=(language!=="ALL"?1:0)+(category!=="ALL"?1:0)+(sort!=="title"?1:0)+(queryText.trim()?1:0)+(letter?1:0);\n useEffect(()=>{if(letter)resultsRef.current?.scrollIntoView({behavior:"smooth",block:"start"});},[letter]);
  const allSongs=Object.entries(s||{}).map(([id,v])=>norm(id,v));
  const languages=mergeTaxonomyOptions(DEFAULT_LANGUAGES,config?.languages,allSongs.map(x=>x.songLanguage));
  const categories=mergeTaxonomyOptions(DEFAULT_CATEGORIES,config?.categories,allSongs.map(x=>x.songCategory));
- const getFirstLetter=title=>{const value=String(title||"").trim();return value?Array.from(value)[0].toLocaleUpperCase():"";};
+ const getFirstLetter=title=>{const value=String(title||"").trim();if(!value)return "";if(script==="devanagari"){const conjunct=["क्ष","ज्ञ"];const match=conjunct.find(prefix=>value.startsWith(prefix));if(match)return match;}return Array.from(value)[0].toLocaleUpperCase();};
  const isDevanagari=title=>/[\u0900-\u097F]/.test(String(title||"").trim());
  const isEnglish=title=>/[A-Za-z]/.test(String(title||"").trim());
  const filtered=allSongs.filter(song=>{
@@ -387,7 +387,7 @@ function PublicHome(){
     <button type="button" role="tab" aria-selected={activeTab==="songs"} className={activeTab==="songs"?"active":""} onClick={()=>{setActiveTab("songs");setLetter("");setVisibleCount(12);}}>♫ <span>Songs</span></button>
     <button type="button" role="tab" aria-selected={activeTab==="letters"} className={activeTab==="letters"?"active":""} onClick={()=>{setActiveTab("letters");setLetter("");setVisibleCount(12);}}>⌗ <span>Letters</span></button>
    </div>
-   <button type="button" className="public-filter-toggle" aria-expanded={filtersOpen} aria-controls="public-library-filters" onClick={()=>setFiltersOpen(open=>!open)}><span>☷</span> Filters <span className="filter-toggle-state">{filtersOpen?"Hide":"Show"}</span></button>
+   <button type="button" className="public-filter-toggle" aria-expanded={filtersOpen} aria-controls="public-library-filters" onClick={()=>setFiltersOpen(open=>!open)}><span>☷</span> Filters{activeFilterCount>0&&<span className="filter-count">{activeFilterCount}</span>}<span className="filter-toggle-chevron" aria-hidden="true">{filtersOpen?"⌃":"⌄"}</span></button>
    <div className={`public-controls${filtersOpen?" filters-open":""}`} id="public-library-filters">
     <label className="public-filter"><span>Language</span><select value={language} onChange={e=>updateFilter(setLanguage,e.target.value)}><option value="ALL">All languages</option>{languages.map(x=><option key={x} value={x}>{x}</option>)}</select></label>
     <label className="public-filter"><span>Category</span><select value={category} onChange={e=>updateFilter(setCategory,e.target.value)}><option value="ALL">All categories</option>{categories.map(x=><option key={x} value={x}>{x}</option>)}</select></label>
