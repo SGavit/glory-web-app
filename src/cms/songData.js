@@ -154,6 +154,7 @@ export function buildSongPayload(existing, edited, uid, now) {
     copyright: edited.copyright || null,
     description: edited.description || null,
     coverImageUrl: edited.coverImageUrl || null,
+    youtubeUrl: String(edited.youtubeUrl ?? old.youtubeUrl ?? "").trim() || null,
     tags: asArray(edited.tags ?? old.tags),
     aliases: asArray(edited.aliases ?? old.aliases),
     preferredKeys: asArray(edited.preferredKeys ?? old.preferredKeys),
