@@ -73,7 +73,15 @@ function Login(){
  const mobile=isMobileBrowser(),embedded=isEmbeddedBrowser();
  useEffect(()=>{
   let active=true;
-  getRedirectResult(auth).catch(e=>{if(active)Err(getAuthErrorMessage(e));});
+  const completeRedirect=async()=>{
+   try{
+    const result=await getRedirectResult(auth);
+    if(active&&result?.user)Err("");
+   }catch(e){
+    if(active)Err(getAuthErrorMessage(e));
+   }
+  };
+  completeRedirect();
   return ()=>{active=false;};
  },[]);
  if(loading)return <div className="boot">Checking your Glory account…</div>;
