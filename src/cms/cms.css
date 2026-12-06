@@ -4096,3 +4096,12 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
     min-height:44px!important;
   }
 }
+
+/* Public song list: improve title readability on mobile. */
+@media (max-width: 767px) {
+  .public .public-song-card .song-card-main > b {
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    font-weight: 650;
+  }
+}
