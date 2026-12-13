@@ -385,7 +385,6 @@ function PublicHome(){
  const getFirstLetter=title=>{const value=String(title||"").trim();if(!value)return "";if(script==="devanagari"){const conjunct=["क्ष","ज्ञ"];const match=conjunct.find(prefix=>value.startsWith(prefix));if(match)return match;}return Array.from(value)[0].toLocaleUpperCase();};
  const isDevanagari=title=>/[\u0900-\u097F]/.test(String(title||"").trim());
  const isEnglish=title=>/[A-Za-z]/.test(String(title||"").trim());
- const getSongTone=song=>{const value=String(song.songCategory||song.songLanguage||"").toLowerCase();if(value.includes("prayer"))return "prayer";if(value.includes("worship"))return "worship";if(value.includes("hindi")||value.includes("marathi")||value.includes("gamit"))return "regional";if(value.includes("english"))return "english";return "default";};
  const filtered=allSongs.filter(song=>{
   const title=String(song.songTitle||"");
   const matchesScript=activeTab!=="letters"||(script==="devanagari"?isDevanagari(title):isEnglish(title));
@@ -406,7 +405,7 @@ function PublicHome(){
  const shown=filtered.slice(0,visibleCount);
  const updateFilter=(setter,value)=>{setter(value);setVisibleCount(12);};
  return <div className="public">
-  <header><Link to="/" className={`public-brand public-brand-${theme}`} aria-label="Glory Song Library"><img className="public-brand-icon" src={`${process.env.PUBLIC_URL}/glory-logo.svg`} alt="" /><span className="public-brand-copy"><b>Glory</b><small>Song Library</small></span></Link><nav className="public-header-links"><a href="#explore">Explore</a><PublicThemeToggle/><Link className="secondary-btn" to="/login">Editor sign in</Link></nav></header>
+  <header><Link to="/" className={`public-brand public-brand-${theme}`} aria-label="Glory Song Library"><img className="public-brand-icon" src={`${process.env.PUBLIC_URL}/glory-logo.svg`} alt="" /><span className="public-brand-copy"><b>Glory</b><small>Song Library</small></span></Link><nav className="public-header-links" aria-label="Main navigation"><a href="#all-songs" className={activeTab==="songs"?"active":""} onClick={()=>setActiveTab("songs")}>Songs</a><a href="#letters-mode" className={activeTab==="letters"?"active":""} onClick={()=>{setActiveTab("letters");setLetter("");}}>Letters</a><a href="#browse-languages">Languages</a><PublicThemeToggle/><Link className="secondary-btn" to="/login">Editor sign in</Link></nav><button type="button" className="public-menu-toggle" aria-label="Open navigation menu" onClick={()=>document.querySelector(".public-header-links")?.classList.toggle("menu-open")}>☰</button></header>
   <section className="hero"><span className="hero-kicker">A LIBRARY FOR WORSHIP</span><h1>Sing with <em>one heart.</em></h1><p>Find the songs, lyrics and chords that bring your community together.</p>
    <div className="public-search-wrap" onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setSearchOpen(false);}}>
     <div className="public-search"><span aria-hidden="true">⌕</span><input ref={searchInputRef} value={queryText} onFocus={()=>setSearchOpen(true)} onChange={e=>{updateFilter(setQueryText,e.target.value);setSearchOpen(true);}} placeholder="Search songs, lyrics, language or category…" aria-label="Search songs" aria-expanded={searchOpen} aria-controls="glory-search-suggestions"/>{queryText&&<button type="button" onClick={()=>{updateFilter(setQueryText,"");setSearchOpen(true);}} aria-label="Clear search">×</button>}<kbd>Ctrl / ⌘ K</kbd></div>
@@ -450,7 +449,7 @@ function PublicHome(){
    {s===null?<div className="public-grid public-skeleton-grid" aria-label="Loading songs" aria-busy="true">{Array.from({length:8},(_,index)=><div className="public-song-skeleton" key={index}><span/><div><b/><small/></div></div>)}</div>:shown.length?<div className="public-grid">{shown.map(song=><PublicSongCard song={song} key={song.firebaseKey}/>) }</div>:<div className="public-empty"><span>♫</span><b>No songs found</b><p>Try another search, letter or filter to explore the library.</p><button type="button" onClick={()=>{setQueryText("");setLanguage("ALL");setCategory("ALL");setLetter("");setVisibleCount(12);}}>Reset search and filters</button></div>}
    {shown.length<filtered.length&&<div className="load-more-wrap"><button type="button" className="load-more" onClick={()=>setVisibleCount(n=>n+12)}>Load 12 more songs <span>↓</span></button></div>}
   </section>
-  <footer><span className="brand-mark small">G</span><b>Glory</b><span>Made for worship, shared in community.</span><small>GLORY · WORSHIP LIBRARY</small></footer>
+  <footer><div className="public-footer-brand"><img src={`${process.env.PUBLIC_URL}/glory-logo.svg`} alt="" /><b>Glory</b><span>Made for worship, shared in community.</span></div><nav aria-label="Footer navigation"><a href="#all-songs">Songs</a><a href="#browse-languages">Languages</a><Link to="/login">Editor sign in</Link></nav><small>© {new Date().getFullYear()} Glory Song Library</small></footer>
  </div>;
 }
 function PublicSong(){
