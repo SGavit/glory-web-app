@@ -5251,3 +5251,18 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
  .app-theme .public .hero-quick-filters button,
  .app-theme .public .public-header-links a{transition:none}
 }
+
+/* Public catalogue text floor: keep supporting labels comfortably readable. */
+.app-theme .public .hero-kicker,
+.app-theme .public .section-kicker,
+.app-theme .public .letter-browser-head small,
+.app-theme .public .letter-hint,
+.app-theme .public .public-results-head,
+.app-theme .public .public-filter>span,
+.app-theme .public .public-filter select,
+.app-theme .public .song-card-chips small,
+.app-theme .public .browse-tile small,
+.app-theme .public footer nav a,
+.app-theme .public footer>small{font-size:13px}
+.app-theme :lang(gbl){font-family:"Noto Sans Devanagari",Inter,sans-serif}
+.app-theme .public .public-filter select{font-size:14px}
