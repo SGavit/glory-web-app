@@ -1,4 +1,5 @@
 import React, {useEffect,useState,useCallback,useRef,createContext,useContext} from "react";
+import defaultSongCover from "../assets/default-song-cover.svg";
 import {createPortal} from "react-dom";
 import {HashRouter,Routes,Route,Navigate,NavLink,Link,useNavigate,useParams,useLocation,useSearchParams} from "react-router-dom";
 import {onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,signOut} from "firebase/auth";
@@ -38,7 +39,7 @@ function getYouTubeVideoId(value){
  }catch{return "";}
 }
 function getYouTubeThumbnail(value){const id=getYouTubeVideoId(value);return id?`https://img.youtube.com/vi/${id}/hqdefault.jpg`:"";}
-function getDefaultSongCover(){return `${process.env.PUBLIC_URL}/default-song-cover.svg`;}
+function getDefaultSongCover(){return defaultSongCover;}
 function handleSongThumbnailError(event){const image=event.currentTarget;if(image.dataset.fallback==="true"){image.style.display="none";return;}image.dataset.fallback="true";image.src=getDefaultSongCover();}
 function usePublicSongs(enabled=true){
  const [value,setValue]=useState(null),[error,setError]=useState("");
