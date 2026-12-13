@@ -4329,3 +4329,53 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
 .app-theme[data-theme="dark"] .duplicate-song-preview-lyrics p {
   color:#e2ebe5;
 }
+
+
+/* Consistent music-icon fallback for songs without a YouTube thumbnail. */
+.cms-song-identity.is-fallback::before {
+  content:"♫";
+  width:76px;
+  height:48px;
+  flex:0 0 76px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--cms-border,#dce5df);
+  border-radius:7px;
+  background:var(--cms-subtle,#edf2f7);
+  color:var(--cms-muted,#718096);
+  font-size:22px;
+  line-height:1;
+}
+.cms-song-identity.is-fallback .cms-song-thumbnail { display:none; }
+.public-song-thumbnail-fallback {
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#1b2d45 0%,#101d30 100%);
+  color:#a9bdd8;
+  font-size:25px;
+  line-height:1;
+}
+.public-song-thumbnail.is-fallback::after {
+  display:grid;
+  width:100%;
+  height:100%;
+  place-items:center;
+  background:linear-gradient(145deg,#1b2d45 0%,#101d30 100%);
+  color:#a9bdd8;
+  font-size:25px;
+  line-height:1;
+}
+@media(max-width:767px) {
+  .cms-song-identity.is-fallback::before {
+    width:64px;
+    height:42px;
+    flex-basis:64px;
+  }
+}
+.app-theme[data-theme="dark"] .cms-song-identity.is-fallback::before {
+  border-color:var(--cms-border,#34483e);
+  background:var(--cms-subtle,#192a25);
+  color:var(--cms-muted,#b7c9bd);
+}
