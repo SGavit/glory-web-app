@@ -1,5 +1,5 @@
 import React, {useEffect,useState,useCallback,useRef,createContext,useContext} from "react";
-import defaultSongCover from "../assets/default-song-cover.svg";
+import defaultSongCover from "../assets/default-song-cover.png";
 import {createPortal} from "react-dom";
 import {HashRouter,Routes,Route,Navigate,NavLink,Link,useNavigate,useParams,useLocation,useSearchParams} from "react-router-dom";
 import {onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signInWithPopup,GoogleAuthProvider,signOut} from "firebase/auth";
