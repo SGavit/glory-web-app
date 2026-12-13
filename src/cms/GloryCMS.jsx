@@ -480,7 +480,7 @@ function PublicSong(){
  const {id}=useParams(),{value,error}=usePublicSongs(),s=value?.[id]&&norm(id,value[id]),[fontSize,setFontSize]=useState(18);
  const songLoaded=Boolean(s),songTitle=s?.songTitle||"",songLanguage=s?.songLanguage||"";
  useEffect(()=>{
-  if(!s)return;
+  if(!songLoaded)return;
   const previousTitle=document.title;
   document.title=songTitle+" | Glory Song Library";
   const image=window.location.origin+process.env.PUBLIC_URL+"/glory-logo.svg";
