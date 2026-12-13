@@ -4260,3 +4260,72 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   .duplicate-song-check { padding:12px; }
   .duplicate-song-match { align-items:flex-start; }
 }
+
+
+/* Inline duplicate-song preview keeps the create workflow and unsaved form intact. */
+.duplicate-song-open {
+  border:0;
+  padding:5px 0;
+  background:transparent;
+  font:inherit;
+  cursor:pointer;
+}
+.duplicate-song-open:focus-visible {
+  outline:2px solid var(--green,#286b52);
+  outline-offset:3px;
+  border-radius:4px;
+}
+.duplicate-song-preview {
+  flex:1 0 100%;
+  min-width:0;
+  margin:8px 0 2px;
+  padding:13px 14px;
+  border:1px solid var(--border,#dce5df);
+  border-radius:10px;
+  background:var(--surface,#fff);
+}
+.duplicate-song-preview-heading {
+  display:grid;
+  gap:4px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border,#dce5df);
+}
+.duplicate-song-preview-heading b {
+  color:var(--text,#24352b);
+  font-size:14px;
+}
+.duplicate-song-preview-heading span {
+  color:var(--muted,#68766d);
+  font-size:11px;
+}
+.duplicate-song-preview-lyrics {
+  display:grid;
+  gap:12px;
+  max-height:260px;
+  overflow:auto;
+  padding-top:10px;
+}
+.duplicate-song-preview-lyrics section { display:grid; gap:4px; }
+.duplicate-song-preview-lyrics section > b {
+  color:var(--green,#286b52);
+  font-size:11px;
+}
+.duplicate-song-preview-lyrics p {
+  margin:0;
+  color:var(--text,#24352b);
+  font-size:12px;
+  line-height:1.65;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.app-theme[data-theme="dark"] .duplicate-song-preview {
+  background:#14231e;
+  border-color:#34483e;
+}
+.app-theme[data-theme="dark"] .duplicate-song-preview-heading {
+  border-color:#34483e;
+}
+.app-theme[data-theme="dark"] .duplicate-song-preview-heading b,
+.app-theme[data-theme="dark"] .duplicate-song-preview-lyrics p {
+  color:#e2ebe5;
+}
