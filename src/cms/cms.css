@@ -5300,3 +5300,8 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
 
 .app-theme .public .script-switch button{min-height:44px}
 .app-theme .public .public-header-links>a:not(.secondary-btn){min-height:44px}
+
+.app-theme .public .letter-list button:disabled{
+  opacity:1;color:var(--glory-muted);background:var(--glory-page);
+  border-color:var(--glory-border);cursor:not-allowed;
+}
