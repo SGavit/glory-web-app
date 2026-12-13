@@ -396,7 +396,7 @@ function PublicHome(){
  },[]);
  const [language,setLanguage]=useState("ALL"),[category,setCategory]=useState("ALL"),[sort,setSort]=useState("title"),[letter,setLetter]=useState(""),[visibleCount,setVisibleCount]=useState(12);
  const saveLibraryState=()=>{try{sessionStorage.setItem("glory-public-library-state",JSON.stringify({queryText,language,category,sort,activeTab,script,letter,visibleCount,scrollY:window.scrollY}));}catch{}};
- const preserveLibrary=Boolean(location.state?.preserveLibrary),songsLoaded=s!==null;
+ const preserveLibrary=Boolean(location.state?.preserveLibrary),songsLoaded=Boolean(s);
  useEffect(()=>{
   if(!preserveLibrary||!songsLoaded)return;
   try{
