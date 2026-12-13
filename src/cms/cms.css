@@ -4379,3 +4379,25 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   background:var(--cms-subtle,#192a25);
   color:var(--cms-muted,#b7c9bd);
 }
+
+
+/* Song list thumbnails: keep a consistent 16:9 frame at every breakpoint. */
+.cms-song-thumbnail,
+.cms-song-thumbnail-fallback,
+.public .public-song-thumbnail {
+  height: auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.cms-song-thumbnail {
+  display: block;
+}
+.cms-song-thumbnail-fallback {
+  display: grid;
+  place-items: center;
+}
+.public .public-song-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
