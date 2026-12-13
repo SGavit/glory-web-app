@@ -5277,3 +5277,10 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
  .app-theme .public .public-song-skeleton{display:block;min-height:0}
  .app-theme .public .public-song-skeleton>span{height:auto;min-height:0;aspect-ratio:16/9}
 }
+
+.app-theme .public-reader .reader-actions .reader-video-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:auto;min-width:44px;padding:0 15px;font-size:13px;font-weight:650;
+}
+.app-theme .public-reader .reader-video-toggle span{white-space:nowrap}
+.app-theme .public-reader .reader-video-toggle svg{width:18px;height:18px;flex:0 0 18px}
