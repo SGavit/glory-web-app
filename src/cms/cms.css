@@ -5291,3 +5291,9 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
 .app-theme .public .daily>small,
 .app-theme .public .search-suggestions>small,
 .app-theme .public .search-suggestions>a>small{font-size:13px}
+
+/* 44px minimum interactive targets for touch and keyboard use. */
+.app-theme .public .hero-quick-filters button{min-height:44px}
+.app-theme .public .selected-letter-chip button{width:44px;height:44px}
+.app-theme .public .public-search>button{display:grid;place-items:center;min-width:44px;min-height:44px}
+.app-theme .public footer nav a{display:inline-flex;align-items:center;min-height:44px}
