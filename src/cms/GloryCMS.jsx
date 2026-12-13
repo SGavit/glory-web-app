@@ -405,14 +405,15 @@ function PublicHome(){
    setQueryText(saved.queryText||"");setDebouncedQueryText(saved.queryText||"");
    setLanguage(saved.language||"ALL");setCategory(saved.category||"ALL");
    setSort(saved.sort||"title");setActiveTab(saved.activeTab||"songs");
-   setScript(saved.script||"devanagari");setLetter(saved.letter||"");
+   setScript(saved.script||"devanagari");restoreScrollRef.current=true;setLetter(saved.letter||"");
    setVisibleCount(Math.max(12,Number(saved.visibleCount)||12));
-   requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo(0,Number(saved.scrollY)||0)));
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo(0,Number(saved.scrollY)||0);restoreScrollRef.current=false;}));
   }catch{}
  },[location.key,preserveLibrary,songsLoaded]);
  const resultsRef=useRef(null);
+ const restoreScrollRef=useRef(false);
  const activeFilterCount=(language!=="ALL"?1:0)+(category!=="ALL"?1:0)+(sort!=="title"?1:0)+(queryText.trim()?1:0)+(letter?1:0);
- useEffect(()=>{if(letter)resultsRef.current?.scrollIntoView({behavior:"smooth",block:"start"});},[letter]);
+ useEffect(()=>{if(letter&&!restoreScrollRef.current)resultsRef.current?.scrollIntoView({behavior:"smooth",block:"start"});},[letter]);
  const allSongs=Object.entries(s||{}).map(([id,v])=>norm(id,v));
  const languages=mergeTaxonomyOptions(DEFAULT_LANGUAGES,config?.languages,allSongs.map(x=>x.songLanguage));
  const categories=mergeTaxonomyOptions(DEFAULT_CATEGORIES,config?.categories,allSongs.map(x=>x.songCategory));
