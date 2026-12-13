@@ -495,7 +495,7 @@ function PublicSong(){
    applyMetaTag("name","twitter:card","summary")
   ];
   return ()=>{document.title=previousTitle;restore.reverse().forEach(reset=>reset());};
- },[id,songTitle,songLanguage]);
+ },[id,songTitle,songLanguage,songLoaded]);
  const [videoOpen,setVideoOpen]=useState(()=>{try{return sessionStorage.getItem("glory-reader-video:"+id)==="open";}catch{return false;}});
  const [isFavorite,setIsFavorite]=useState(()=>{try{return JSON.parse(localStorage.getItem("glory-favorite-songs")||"[]").includes(id);}catch{return false;}});
  const clampSize=n=>Math.max(14,Math.min(36,n));
