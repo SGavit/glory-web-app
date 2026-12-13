@@ -342,10 +342,24 @@ function DailyVerses(){
 function Settings(){const {value:s}=useData("songs"),{value:d,error}=useData("dailyVerses");const verses=Object.values(d||{}),active=verses.filter(x=>x?.active===true).length;return <><Heading title="System settings" sub="Firebase-backed content health and configuration."/><div className="stats">{[["Firebase project","glory-68505"],["Song records",Object.keys(s||{}).length],["Active daily verses",active],["Connection","Live"]].map(x=><div className="stat" key={x[0]}><small>{x[0]}</small><strong>{x[1]}</strong></div>)}</div><section className="panel editor daily"><h3>Daily Verse collection</h3><p className="hint">Daily scripture content is managed in the dedicated multilingual collection. The legacy /dailyVerse node is left untouched for rollback compatibility.</p>{error&&<p className="error-box">{error}</p>}<p><b>{verses.length}</b> total verses · <b>{active}</b> active in rotation</p><Link className="primary-btn" to="/admin/daily-verses">Manage Daily Verses →</Link></section><p className="notice">CMS does not change Firebase rules or Cloud Functions. Verify least-privilege rules for all managed RTDB paths before production.</p></>;}
 const DEVANAGARI_LETTERS=["अ","आ","इ","ई","उ","ऊ","ऋ","ए","ऐ","ओ","औ","क","ख","ग","घ","ङ","च","छ","ज","झ","ञ","ट","ठ","ड","ढ","ण","त","थ","द","ध","न","प","फ","ब","भ","म","य","र","ल","ळ","व","श","ष","स","ह","क्ष","ज्ञ"];
 const ENGLISH_LETTERS="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+function PublicSongCard({song}){
+ const videoAvailable=Boolean(getYouTubeVideoId(song.youtubeUrl));
+ const titleLanguage=String(song.songLanguage||"").toLowerCase();
+ const titleLang=titleLanguage.includes("hindi")?"hi":titleLanguage.includes("marathi")?"mr":titleLanguage.includes("gujarati")?"gu":titleLanguage.includes("english")?"en":undefined;
+ const toneValue=String(song.songCategory||song.songLanguage||"").toLowerCase();
+ const tone=toneValue.includes("prayer")?"prayer":toneValue.includes("worship")?"worship":toneValue.includes("hindi")||toneValue.includes("marathi")||toneValue.includes("gamit")?"regional":toneValue.includes("english")?"english":"default";
+ return <Link to={"/song/"+song.firebaseKey} className="public-song-card" aria-label={"Open "+song.songTitle}>
+  <span className="public-song-thumbnail" data-tone={tone} data-has-video={videoAvailable?"true":"false"} data-letter={Array.from(String(song.songTitle||"♫").trim())[0]||"♫"}>
+   <img src={getSongListCover(song)} alt="" loading="lazy" decoding="async" onError={handleSongThumbnailError}/>
+   <span className="song-thumbnail-play" aria-hidden="true">▶</span>
+  </span>
+  <span className="song-card-main"><b lang={titleLang}>{song.songTitle}</b><span className="song-card-chips"><small>{song.songLanguage||"Language not set"}</small><small>{song.songCategory||"Uncategorized"}</small></span></span>
+ </Link>;
+}
 function PublicHome(){
  const {theme}=useTheme();
  const {value:s,error}=usePublicSongs(),{value:d}=useData("dailyVerse"),{value:config}=useData("appConfig");
- const [queryText,setQueryText]=useState(""),[activeTab,setActiveTab]=useState("songs"),[script,setScript]=useState("devanagari"),[filtersOpen,setFiltersOpen]=useState(false);
+ const [queryText,setQueryText]=useState(""),[activeTab,setActiveTab]=useState("songs"),[script,setScript]=useState("devanagari"),[filtersOpen,setFiltersOpen]=useState(false),[searchOpen,setSearchOpen]=useState(false);
  const searchInputRef=useRef(null);
  useEffect(()=>{
   const focusSearch=event=>{
@@ -363,6 +377,11 @@ function PublicHome(){
  const allSongs=Object.entries(s||{}).map(([id,v])=>norm(id,v));
  const languages=mergeTaxonomyOptions(DEFAULT_LANGUAGES,config?.languages,allSongs.map(x=>x.songLanguage));
  const categories=mergeTaxonomyOptions(DEFAULT_CATEGORIES,config?.categories,allSongs.map(x=>x.songCategory));
+ const timestampOf=value=>typeof value==="number"?value:(Date.parse(value)||0);
+ const recentSongs=[...allSongs].sort((a,b)=>timestampOf(b.createdAt||b.updatedAt)-timestampOf(a.createdAt||a.updatedAt)).slice(0,8);
+ const searchSuggestions=queryText.trim()?allSongs.filter(song=>String(song.songTitle||"").toLocaleLowerCase().includes(queryText.trim().toLocaleLowerCase())).slice(0,6):recentSongs.slice(0,5);
+ const preferredQuick=["Hindi","English","Gamit","Worship","Christmas"];
+ const quickItems=["All",...preferredQuick.filter(name=>languages.some(x=>taxonomyKey(x)===taxonomyKey(name))||categories.some(x=>taxonomyKey(x)===taxonomyKey(name))),...([...languages,...categories].filter(name=>!preferredQuick.some(x=>taxonomyKey(x)===taxonomyKey(name))).slice(0,4))];
  const getFirstLetter=title=>{const value=String(title||"").trim();if(!value)return "";if(script==="devanagari"){const conjunct=["क्ष","ज्ञ"];const match=conjunct.find(prefix=>value.startsWith(prefix));if(match)return match;}return Array.from(value)[0].toLocaleUpperCase();};
  const isDevanagari=title=>/[\u0900-\u097F]/.test(String(title||"").trim());
  const isEnglish=title=>/[A-Za-z]/.test(String(title||"").trim());
@@ -389,15 +408,31 @@ function PublicHome(){
  return <div className="public">
   <header><Link to="/" className={`public-brand public-brand-${theme}`} aria-label="Glory Song Library"><img className="public-brand-icon" src={`${process.env.PUBLIC_URL}/glory-logo.svg`} alt="" /><span className="public-brand-copy"><b>Glory</b><small>Song Library</small></span></Link><nav className="public-header-links"><a href="#explore">Explore</a><PublicThemeToggle/><Link className="secondary-btn" to="/login">Editor sign in</Link></nav></header>
   <section className="hero"><span className="hero-kicker">A LIBRARY FOR WORSHIP</span><h1>Sing with <em>one heart.</em></h1><p>Find the songs, lyrics and chords that bring your community together.</p>
-   <div className="public-search"><span aria-hidden="true">⌕</span><input ref={searchInputRef} value={queryText} onChange={e=>updateFilter(setQueryText,e.target.value)} placeholder="Search songs, lyrics, language or category…" aria-label="Search songs"/>{queryText&&<button type="button" onClick={()=>updateFilter(setQueryText,"")} aria-label="Clear search">×</button>}<kbd>Ctrl / ⌘ K</kbd></div>
-   <div className="hero-meta"><span>♫ {allSongs.length} published songs in the library</span><span>·</span><span>Multiple languages</span></div>
+   <div className="public-search-wrap" onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setSearchOpen(false);}}>
+    <div className="public-search"><span aria-hidden="true">⌕</span><input ref={searchInputRef} value={queryText} onFocus={()=>setSearchOpen(true)} onChange={e=>{updateFilter(setQueryText,e.target.value);setSearchOpen(true);}} placeholder="Search songs, lyrics, language or category…" aria-label="Search songs" aria-expanded={searchOpen} aria-controls="glory-search-suggestions"/>{queryText&&<button type="button" onClick={()=>{updateFilter(setQueryText,"");setSearchOpen(true);}} aria-label="Clear search">×</button>}<kbd>Ctrl / ⌘ K</kbd></div>
+    {searchOpen&&<div className="search-suggestions" id="glory-search-suggestions" role="listbox" aria-label={queryText.trim()?"Matching songs":"Recent songs"}>{searchSuggestions.length?<><small>{queryText.trim()?"MATCHING SONGS":"RECENT SONGS"}</small>{searchSuggestions.map(song=><Link key={song.firebaseKey} to={"/song/"+song.firebaseKey} role="option" onClick={()=>setSearchOpen(false)}><span>♫</span><b>{song.songTitle}</b><small>{song.songLanguage||"Language not set"}</small></Link>)}</>:<p>No matching song titles.</p>}</div>}
+   </div>
+   <div className="hero-quick-filters" aria-label="Quick song filters">{quickItems.map(item=>{const isAll=item==="All";const isLanguage=languages.some(x=>taxonomyKey(x)===taxonomyKey(item));const active=isAll?language==="ALL"&&category==="ALL":isLanguage?taxonomyKey(language)===taxonomyKey(item):taxonomyKey(category)===taxonomyKey(item);return <button type="button" key={item} className={active?"active":""} onClick={()=>{if(isAll){setLanguage("ALL");setCategory("ALL");}else if(isLanguage){setLanguage(item);setCategory("ALL");}else{setCategory(item);setLanguage("ALL");}setLetter("");setVisibleCount(12);setActiveTab("songs");}}>{item}</button>;})}</div>
+   <div className="hero-meta"><span>♫ {allSongs.length} songs</span><span>·</span><span>Multiple languages</span></div>
   </section>
   {d&&<section className="daily"><small>TODAY'S VERSE</small><p>“{d.text}”</p><b>{d.reference}</b></section>}
-  <section className="library" id="explore">
-   <div className="library-heading"><div><span className="section-kicker">DISCOVER THE COLLECTION</span><h2>Explore the library</h2><p>Browse worship songs or find one by its first letter.</p></div></div>
+  <section className="discovery-section recent-section" aria-labelledby="recent-heading">
+   <div className="discovery-heading"><div><span className="section-kicker">FRESH TO THE LIBRARY</span><h2 id="recent-heading">Recently added</h2><p>New songs and updates for your next time of worship.</p></div></div>
+   {recentSongs.length?<div className="recent-song-row">{recentSongs.map(song=><PublicSongCard song={song} key={song.firebaseKey}/>)}</div>:<p className="discovery-empty">New songs will appear here as they are published.</p>}
+  </section>
+  <section className="discovery-section" id="browse-languages" aria-labelledby="languages-heading">
+   <div className="discovery-heading"><div><span className="section-kicker">FIND YOUR LANGUAGE</span><h2 id="languages-heading">Browse by language</h2><p>Explore songs in the language your community sings.</p></div></div>
+   <div className="browse-tile-grid language-tiles">{languages.map(name=>{const count=allSongs.filter(song=>taxonomyKey(song.songLanguage)===taxonomyKey(name)).length;return <button type="button" className="browse-tile" key={name} onClick={()=>{setLanguage(name);setCategory("ALL");setActiveTab("songs");setLetter("");setVisibleCount(12);document.getElementById("all-songs")?.scrollIntoView({behavior:"smooth"});}}><span className="browse-tile-icon" aria-hidden="true">文</span><span><b>{name}</b><small>{count} {count===1?"song":"songs"}</small></span><i aria-hidden="true">↗</i></button>;})}</div>
+  </section>
+  <section className="discovery-section" id="browse-categories" aria-labelledby="categories-heading">
+   <div className="discovery-heading"><div><span className="section-kicker">BROWSE BY THEME</span><h2 id="categories-heading">Browse by category</h2><p>Find praise, worship, prayer and seasonal songs.</p></div></div>
+   <div className="browse-tile-grid category-tiles">{categories.map(name=>{const count=allSongs.filter(song=>taxonomyKey(song.songCategory)===taxonomyKey(name)).length;return <button type="button" className="browse-tile" key={name} onClick={()=>{setCategory(name);setLanguage("ALL");setActiveTab("songs");setLetter("");setVisibleCount(12);document.getElementById("all-songs")?.scrollIntoView({behavior:"smooth"});}}><span className="browse-tile-icon" aria-hidden="true">♫</span><span><b>{name}</b><small>{count} {count===1?"song":"songs"}</small></span><i aria-hidden="true">↗</i></button>;})}</div>
+  </section>
+  <section className="library" id="all-songs">
+   <div className="library-heading"><div><span className="section-kicker">THE COMPLETE COLLECTION</span><h2>All songs</h2><p>Search, filter, sort or browse by the first letter.</p></div></div>
    <div className="public-tabs" role="tablist" aria-label="Library browsing mode">
     <button type="button" role="tab" aria-selected={activeTab==="songs"} className={activeTab==="songs"?"active":""} onClick={()=>{setActiveTab("songs");setLetter("");setVisibleCount(12);}}>♫ <span>Songs</span></button>
-    <button type="button" role="tab" aria-selected={activeTab==="letters"} className={activeTab==="letters"?"active":""} onClick={()=>{setActiveTab("letters");setLetter("");setVisibleCount(12);}}>⌗ <span>Letters</span></button>
+    <button id="letters-mode" type="button" role="tab" aria-selected={activeTab==="letters"} className={activeTab==="letters"?"active":""} onClick={()=>{setActiveTab("letters");setLetter("");setVisibleCount(12);}}>⌗ <span>Letters</span></button>
    </div>
    <button type="button" className="public-filter-toggle" aria-expanded={filtersOpen} aria-controls="public-library-filters" onClick={()=>setFiltersOpen(open=>!open)}><span>☷</span> Filters{activeFilterCount>0&&<span className="filter-count">{activeFilterCount}</span>}<span className="filter-toggle-chevron" aria-hidden="true">{filtersOpen?"⌃":"⌄"}</span></button>
    <div className={`public-controls${filtersOpen?" filters-open":""}`} id="public-library-filters">
@@ -412,7 +447,7 @@ function PublicHome(){
    </div>}
    {error&&<p className="error-box">{error}</p>}
    <div className="public-results-head" ref={resultsRef}><span>{activeTab==="letters"?(letter?"Songs beginning with "+letter:(script==="devanagari"?"Devanagari titles":"English titles")):"All published songs"}</span><span>{s===null?"Loading…":`Showing ${shown.length} of ${filtered.length}`}</span></div>
-   {s===null?<div className="public-grid public-skeleton-grid" aria-label="Loading songs" aria-busy="true">{Array.from({length:8},(_,index)=><div className="public-song-skeleton" key={index}><span/><div><b/><small/></div></div>)}</div>:shown.length?<div className="public-grid">{shown.map(song=>{const videoAvailable=Boolean(getYouTubeVideoId(song.youtubeUrl));const titleLanguage=String(song.songLanguage||"").toLowerCase();const titleLang=titleLanguage.includes("hindi")?"hi":titleLanguage.includes("marathi")?"mr":titleLanguage.includes("gujarati")?"gu":titleLanguage.includes("gamit")?"gu":titleLanguage.includes("english")?"en":undefined;return <Link to={"/song/"+song.firebaseKey} key={song.firebaseKey} className="public-song-card" aria-label={"Open "+song.songTitle}><span className="public-song-thumbnail" data-tone={getSongTone(song)} data-has-video={videoAvailable?"true":"false"} data-letter={Array.from(String(song.songTitle||"♫").trim())[0]||"♫"}><img src={getSongListCover(song)} alt="" loading="lazy" decoding="async" onError={handleSongThumbnailError}/><span className="song-thumbnail-play" aria-hidden="true">▶</span></span><span className="song-card-main"><b lang={titleLang}>{song.songTitle}</b><span className="song-card-chips"><small>{song.songLanguage||"Language not set"}</small><small>{song.songCategory||"Uncategorized"}</small></span></span></Link>;})}</div>:<div className="public-empty"><span>♫</span><b>No songs found</b><p>Try another search, letter or filter to explore the library.</p><button type="button" onClick={()=>{setQueryText("");setLanguage("ALL");setCategory("ALL");setLetter("");setVisibleCount(12);}}>Reset search and filters</button></div>}
+   {s===null?<div className="public-grid public-skeleton-grid" aria-label="Loading songs" aria-busy="true">{Array.from({length:8},(_,index)=><div className="public-song-skeleton" key={index}><span/><div><b/><small/></div></div>)}</div>:shown.length?<div className="public-grid">{shown.map(song=><PublicSongCard song={song} key={song.firebaseKey}/>) }</div>:<div className="public-empty"><span>♫</span><b>No songs found</b><p>Try another search, letter or filter to explore the library.</p><button type="button" onClick={()=>{setQueryText("");setLanguage("ALL");setCategory("ALL");setLetter("");setVisibleCount(12);}}>Reset search and filters</button></div>}
    {shown.length<filtered.length&&<div className="load-more-wrap"><button type="button" className="load-more" onClick={()=>setVisibleCount(n=>n+12)}>Load 12 more songs <span>↓</span></button></div>}
   </section>
   <footer><span className="brand-mark small">G</span><b>Glory</b><span>Made for worship, shared in community.</span><small>GLORY · WORSHIP LIBRARY</small></footer>
