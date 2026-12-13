@@ -355,11 +355,11 @@ function PublicSongCard({song}){
  const titleLanguage=String(song.songLanguage||"").toLowerCase();
  const titleLang=titleLanguage.includes("hindi")?"hi":titleLanguage.includes("marathi")?"mr":titleLanguage.includes("gujarati")?"gu":titleLanguage.includes("gamit")?"gbl":titleLanguage.includes("english")?"en":undefined;
  const toneValue=String(song.songCategory||song.songLanguage||"").toLowerCase();
- const tone=toneValue.includes("prayer")?"prayer":toneValue.includes("worship")?"worship":toneValue.includes("hindi")||toneValue.includes("marathi")||toneValue.includes("gamit")?"regional":toneValue.includes("english")?"english":"default";
+ const tone=toneValue.includes("prayer")?"prayer":toneValue.includes("worship")?"worship":toneValue.includes("christmas")||toneValue.includes("easter")?"seasonal":toneValue.includes("praise")?"praise":toneValue.includes("hindi")||toneValue.includes("marathi")||toneValue.includes("gamit")?"regional":toneValue.includes("english")?"english":"default";
  return <Link to={"/song/"+song.firebaseKey} className="public-song-card" aria-label={"Open "+song.songTitle}>
   <span className="public-song-thumbnail" data-tone={tone} data-has-video={videoAvailable?"true":"false"} data-letter={Array.from(String(song.songTitle||"♫").trim())[0]||"♫"}>
    <img src={getSongListCover(song)} alt="" loading="lazy" decoding="async" onError={handleSongThumbnailError}/>
-   <span className="song-thumbnail-play" aria-hidden="true">▶</span>
+   <span className="song-thumbnail-music" aria-hidden="true">♫</span><span className="song-thumbnail-play" aria-hidden="true">▶</span>
   </span>
   <span className="song-card-main"><b lang={titleLang}>{song.songTitle}</b><span className="song-card-chips"><small>{song.songLanguage||"Language not set"}</small><small>{song.songCategory||"Uncategorized"}</small></span></span>
  </Link>;
