@@ -22,7 +22,7 @@ function ThemeProvider({children}){
  useEffect(()=>{
   const media=window.matchMedia?.("(prefers-color-scheme: dark)");
   if(!media)return;
-  const sync=()=>{try{if(!localStorage.getItem("glory-cms-theme"))setThemeState(media.matches?"dark":"light");}catch{}};
+  const sync=()=>{try{const saved=localStorage.getItem("glory-cms-theme");if(saved!=="dark"&&saved!=="light")setThemeState(media.matches?"dark":"light");}catch{}};
   media.addEventListener?.("change",sync);
   return ()=>media.removeEventListener?.("change",sync);
  },[]);
