@@ -4174,3 +4174,89 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   .public .public-brand-copy b { font-size:16px; }
   .public .public-brand-copy small { font-size:8px; letter-spacing:1px; }
 }
+
+
+/* Existing-song duplicate check in the create-song workflow */
+.duplicate-song-check {
+  margin-top:16px;
+  padding:14px 16px;
+  border:1px solid var(--border,#dce5df);
+  border-radius:12px;
+  background:var(--surface-soft,#f7faf8);
+}
+.duplicate-song-check-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+.duplicate-song-check-heading b { font-size:13px; }
+.duplicate-song-check-heading > span {
+  color:var(--muted,#68766d);
+  font-size:12px;
+}
+.duplicate-song-match-list { display:grid; gap:8px; }
+.duplicate-song-match {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:10px 0;
+  border-top:1px solid var(--border,#dce5df);
+}
+.duplicate-song-match-copy {
+  display:grid;
+  gap:3px;
+  flex:1 1 180px;
+  min-width:0;
+}
+.duplicate-song-match-copy b {
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+.duplicate-song-match-copy small {
+  color:var(--muted,#68766d);
+  font-size:11px;
+}
+.duplicate-match-level {
+  border-radius:999px;
+  padding:4px 8px;
+  font-size:10px;
+  font-weight:700;
+  background:#edf2ee;
+  color:#47634f;
+}
+.duplicate-match-level.exact { background:#fce9e7; color:#9d342b; }
+.duplicate-match-level.high { background:#fff2d8; color:#80540b; }
+.duplicate-song-open {
+  color:var(--green,#286b52);
+  font-size:12px;
+  font-weight:650;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.duplicate-song-open:hover { text-decoration:underline; }
+.app-theme[data-theme="dark"] .duplicate-song-check {
+  background:#192a25;
+  border-color:#34483e;
+}
+.app-theme[data-theme="dark"] .duplicate-song-match {
+  border-color:#34483e;
+}
+.app-theme[data-theme="dark"] .duplicate-match-level {
+  background:#263b30;
+  color:#c1dfc8;
+}
+.app-theme[data-theme="dark"] .duplicate-match-level.exact {
+  background:#472b2a;
+  color:#ffc2b9;
+}
+.app-theme[data-theme="dark"] .duplicate-match-level.high {
+  background:#493b22;
+  color:#f3d49a;
+}
+@media(max-width:600px) {
+  .duplicate-song-check { padding:12px; }
+  .duplicate-song-match { align-items:flex-start; }
+}
