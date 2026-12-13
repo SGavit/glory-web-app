@@ -353,7 +353,7 @@ const ENGLISH_LETTERS="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 function PublicSongCard({song}){
  const videoAvailable=Boolean(getYouTubeVideoId(song.youtubeUrl));
  const titleLanguage=String(song.songLanguage||"").toLowerCase();
- const titleLang=titleLanguage.includes("hindi")?"hi":titleLanguage.includes("marathi")?"mr":titleLanguage.includes("gujarati")?"gu":titleLanguage.includes("english")?"en":undefined;
+ const titleLang=titleLanguage.includes("hindi")?"hi":titleLanguage.includes("marathi")?"mr":titleLanguage.includes("gujarati")?"gu":titleLanguage.includes("gamit")?"gbl":titleLanguage.includes("english")?"en":undefined;
  const toneValue=String(song.songCategory||song.songLanguage||"").toLowerCase();
  const tone=toneValue.includes("prayer")?"prayer":toneValue.includes("worship")?"worship":toneValue.includes("hindi")||toneValue.includes("marathi")||toneValue.includes("gamit")?"regional":toneValue.includes("english")?"english":"default";
  return <Link to={"/song/"+song.firebaseKey} className="public-song-card" aria-label={"Open "+song.songTitle}>
@@ -382,6 +382,8 @@ function PublicHome(){
  },[]);
  const {value:s,error}=usePublicSongs(),{value:d}=useData("dailyVerse"),{value:config}=useData("appConfig");
  const [queryText,setQueryText]=useState(""),[activeTab,setActiveTab]=useState("songs"),[script,setScript]=useState("devanagari"),[filtersOpen,setFiltersOpen]=useState(false),[searchOpen,setSearchOpen]=useState(false),[mobileNavOpen,setMobileNavOpen]=useState(false);
+ const [debouncedQueryText,setDebouncedQueryText]=useState("");
+ useEffect(()=>{const timer=setTimeout(()=>setDebouncedQueryText(queryText),180);return ()=>clearTimeout(timer);},[queryText]);
  const searchInputRef=useRef(null);
  useEffect(()=>{
   const focusSearch=event=>{
@@ -410,7 +412,7 @@ function PublicHome(){
  const filtered=allSongs.filter(song=>{
   const title=String(song.songTitle||"");
   const matchesScript=activeTab!=="letters"||(script==="devanagari"?isDevanagari(title):isEnglish(title));
-  const matchesQuery=[song.songTitle,song.songNo,song.artist,song.author,song.songLanguage,song.songCategory].join(" ").toLocaleLowerCase().includes(queryText.trim().toLocaleLowerCase());
+  const matchesQuery=[song.songTitle,song.songNo,song.artist,song.author,song.songLanguage,song.songCategory].join(" ").toLocaleLowerCase().includes(debouncedQueryText.trim().toLocaleLowerCase());
   const matchesLanguage=language==="ALL"||taxonomyKey(song.songLanguage)===taxonomyKey(language);
   const matchesCategory=category==="ALL"||taxonomyKey(song.songCategory)===taxonomyKey(category);
   const matchesLetter=!letter||getFirstLetter(title)===letter;
