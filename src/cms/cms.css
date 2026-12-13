@@ -4624,3 +4624,184 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
     font-size: 10px;
   }
 }
+
+
+/* Glory public library — cohesive visual refinement, December 2026.
+   Presentation-only overrides: keep existing routes, controls and data behaviour. */
+.app-theme .public {
+  --glory-public-ink: #18314f;
+  --glory-public-muted: #60758e;
+  --glory-public-line: #dce5ef;
+  --glory-public-surface: #ffffff;
+  --glory-public-soft: #f3f6fa;
+  color: var(--glory-public-ink);
+}
+.app-theme .public .hero {
+  padding-top: clamp(40px, 3.2vw, 50px);
+  padding-bottom: 27px;
+}
+.app-theme .public .hero h1 {
+  margin-top: 12px;
+  margin-bottom: 9px;
+  letter-spacing: -2.6px;
+}
+.app-theme .public .hero > p {
+  line-height: 1.6;
+}
+.app-theme .public .hero-meta {
+  margin-top: 12px;
+  color: rgba(239, 245, 253, .88);
+}
+.app-theme .public .library-heading {
+  margin-bottom: 16px;
+}
+.app-theme .public .library-heading p,
+.app-theme .public .public-results-head {
+  color: var(--glory-public-muted);
+}
+.app-theme .public .public-tabs {
+  margin-bottom: 12px;
+}
+.app-theme .public .public-controls {
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 11px 12px;
+  border: 1px solid var(--glory-public-line);
+  border-radius: 12px;
+  background: var(--glory-public-surface);
+  box-shadow: 0 3px 12px rgba(20, 43, 70, .045);
+}
+.app-theme .public .public-filter > span {
+  color: #526983;
+  font-weight: 650;
+}
+.app-theme .public .public-filter select {
+  min-height: 42px;
+  border-color: var(--glory-public-line);
+  border-radius: 8px;
+  background-color: var(--glory-public-soft);
+  color: var(--glory-public-ink);
+}
+.app-theme .public .public-grid {
+  gap: 12px;
+}
+.app-theme .public .public-grid .public-song-card {
+  min-height: 94px;
+  gap: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--glory-public-line);
+  border-radius: 12px;
+  background: var(--glory-public-surface);
+  box-shadow: 0 1px 2px rgba(20, 43, 70, .025);
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.app-theme .public .public-grid .public-song-card:hover {
+  border-color: #a9bfd8;
+  box-shadow: 0 7px 20px rgba(24, 49, 79, .08);
+  transform: translateY(-1px);
+}
+.app-theme .public .public-grid .public-song-card .public-song-thumbnail {
+  flex: 0 0 128px;
+  width: 128px;
+  height: 72px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #213d60, #102541);
+}
+.app-theme .public .public-grid .public-song-card .public-song-thumbnail img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.app-theme .public .public-grid .public-song-card .public-song-thumbnail.is-fallback::after {
+  content: "♫";
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  color: #d5e3f5;
+  font-size: 26px;
+  background: linear-gradient(145deg, #29496f, #132b49);
+}
+.app-theme .public .public-grid .public-song-card .song-card-main {
+  gap: 5px;
+}
+.app-theme .public .public-grid .public-song-card .song-card-main > b {
+  color: var(--glory-public-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.app-theme .public .public-grid .public-song-card .song-card-main > small {
+  color: var(--glory-public-muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.app-theme .public .public-grid .public-song-card .song-card-arrow {
+  color: #6483a8;
+}
+.app-theme .public .public-song-card:focus-visible,
+.app-theme .public .public-tabs button:focus-visible,
+.app-theme .public .public-filter select:focus-visible,
+.app-theme .public .public-search input:focus-visible,
+.app-theme .public .public-filter-toggle:focus-visible {
+  outline: 3px solid rgba(66, 126, 190, .38);
+  outline-offset: 2px;
+}
+.app-theme[data-theme="dark"] .public {
+  --glory-public-ink: #e8eef7;
+  --glory-public-muted: #a9b8cc;
+  --glory-public-line: #344861;
+  --glory-public-surface: #1c2c43;
+  --glory-public-soft: #223650;
+}
+.app-theme[data-theme="dark"] .public .public-controls,
+.app-theme[data-theme="dark"] .public .public-grid .public-song-card {
+  background: var(--glory-public-surface);
+  border-color: var(--glory-public-line);
+}
+.app-theme[data-theme="dark"] .public .public-filter > span,
+.app-theme[data-theme="dark"] .public .public-grid .public-song-card .song-card-main > b {
+  color: var(--glory-public-ink);
+}
+.app-theme[data-theme="dark"] .public .public-filter select {
+  background-color: var(--glory-public-soft);
+  border-color: var(--glory-public-line);
+  color: var(--glory-public-ink);
+}
+@media (max-width: 900px) {
+  .app-theme .public .public-grid .public-song-card .public-song-thumbnail {
+    flex-basis: 112px;
+    width: 112px;
+    height: 63px;
+  }
+}
+@media (max-width: 767px) {
+  .app-theme .public .hero {
+    padding-top: 38px;
+    padding-bottom: 25px;
+  }
+  .app-theme .public .hero h1 {
+    letter-spacing: -1.8px;
+  }
+  .app-theme .public .public-controls {
+    padding: 10px;
+  }
+  .app-theme .public .public-grid .public-song-card {
+    min-height: 78px;
+    gap: 11px;
+    padding: 9px 10px;
+  }
+  .app-theme .public .public-grid .public-song-card .public-song-thumbnail {
+    flex-basis: 96px;
+    width: 96px;
+    height: 54px;
+  }
+  .app-theme .public .public-grid .public-song-card .song-card-main > b {
+    font-size: 14px;
+  }
+  .app-theme .public .public-grid .public-song-card .song-card-main > small {
+    font-size: 11px;
+  }
+}
