@@ -341,6 +341,14 @@ function DailyVerses(){
 
 function Settings(){const {value:s}=useData("songs"),{value:d,error}=useData("dailyVerses");const verses=Object.values(d||{}),active=verses.filter(x=>x?.active===true).length;return <><Heading title="System settings" sub="Firebase-backed content health and configuration."/><div className="stats">{[["Firebase project","glory-68505"],["Song records",Object.keys(s||{}).length],["Active daily verses",active],["Connection","Live"]].map(x=><div className="stat" key={x[0]}><small>{x[0]}</small><strong>{x[1]}</strong></div>)}</div><section className="panel editor daily"><h3>Daily Verse collection</h3><p className="hint">Daily scripture content is managed in the dedicated multilingual collection. The legacy /dailyVerse node is left untouched for rollback compatibility.</p>{error&&<p className="error-box">{error}</p>}<p><b>{verses.length}</b> total verses · <b>{active}</b> active in rotation</p><Link className="primary-btn" to="/admin/daily-verses">Manage Daily Verses →</Link></section><p className="notice">CMS does not change Firebase rules or Cloud Functions. Verify least-privilege rules for all managed RTDB paths before production.</p></>;}
 const DEVANAGARI_LETTERS=["अ","आ","इ","ई","उ","ऊ","ऋ","ए","ऐ","ओ","औ","क","ख","ग","घ","ङ","च","छ","ज","झ","ञ","ट","ठ","ड","ढ","ण","त","थ","द","ध","न","प","फ","ब","भ","म","य","र","ल","ळ","व","श","ष","स","ह","क्ष","ज्ञ"];
+function applyMetaTag(attribute,key,value){
+ const selector="meta["+attribute+"=\""+key+"\"]";
+ let node=document.head.querySelector(selector),created=false;
+ if(!node){node=document.createElement("meta");node.setAttribute(attribute,key);document.head.appendChild(node);created=true;}
+ const previous=node.getAttribute("content");
+ node.setAttribute("content",value);
+ return ()=>{if(created)node.remove();else if(previous===null)node.removeAttribute("content");else node.setAttribute("content",previous);};
+}
 const ENGLISH_LETTERS="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 function PublicSongCard({song}){
  const videoAvailable=Boolean(getYouTubeVideoId(song.youtubeUrl));
@@ -358,6 +366,20 @@ function PublicSongCard({song}){
 }
 function PublicHome(){
  const {theme}=useTheme();
+ useEffect(()=>{
+  const previousTitle=document.title;
+  document.title="Glory Song Library | Worship Songs";
+  const image=window.location.origin+process.env.PUBLIC_URL+"/glory-logo.svg";
+  const restore=[
+   applyMetaTag("name","description","Explore the Glory worship song library: lyrics, songs and worship resources in Hindi, English, Gamit, Marathi, Gujarati and more."),
+   applyMetaTag("property","og:title","Glory Song Library"),
+   applyMetaTag("property","og:description","A multilingual worship song library for communities to sing with one heart."),
+   applyMetaTag("property","og:type","website"),
+   applyMetaTag("property","og:image",image),
+   applyMetaTag("property","og:url",window.location.href)
+  ];
+  return ()=>{document.title=previousTitle;restore.reverse().forEach(reset=>reset());};
+ },[]);
  const {value:s,error}=usePublicSongs(),{value:d}=useData("dailyVerse"),{value:config}=useData("appConfig");
  const [queryText,setQueryText]=useState(""),[activeTab,setActiveTab]=useState("songs"),[script,setScript]=useState("devanagari"),[filtersOpen,setFiltersOpen]=useState(false),[searchOpen,setSearchOpen]=useState(false),[mobileNavOpen,setMobileNavOpen]=useState(false);
  const searchInputRef=useRef(null);
@@ -454,6 +476,23 @@ function PublicHome(){
 }
 function PublicSong(){
  const {id}=useParams(),{value,error}=usePublicSongs(),s=value?.[id]&&norm(id,value[id]),[fontSize,setFontSize]=useState(18);
+ useEffect(()=>{
+  if(!s)return;
+  const previousTitle=document.title;
+  document.title=s.songTitle+" | Glory Song Library";
+  const image=window.location.origin+process.env.PUBLIC_URL+"/glory-logo.svg";
+  const description="Read the lyrics for "+s.songTitle+" in the Glory worship song library. "+(s.songLanguage||"Multilingual")+" worship songs and resources.";
+  const restore=[
+   applyMetaTag("name","description",description),
+   applyMetaTag("property","og:title",s.songTitle+" | Glory Song Library"),
+   applyMetaTag("property","og:description",description),
+   applyMetaTag("property","og:type","article"),
+   applyMetaTag("property","og:image",image),
+   applyMetaTag("property","og:url",window.location.href),
+   applyMetaTag("name","twitter:card","summary")
+  ];
+  return ()=>{document.title=previousTitle;restore.reverse().forEach(reset=>reset());};
+ },[id,s?.songTitle,s?.songLanguage]);
  const [videoOpen,setVideoOpen]=useState(()=>{try{return sessionStorage.getItem("glory-reader-video:"+id)==="open";}catch{return false;}});
  const [isFavorite,setIsFavorite]=useState(()=>{try{return JSON.parse(localStorage.getItem("glory-favorite-songs")||"[]").includes(id);}catch{return false;}});
  const clampSize=n=>Math.max(14,Math.min(36,n));
