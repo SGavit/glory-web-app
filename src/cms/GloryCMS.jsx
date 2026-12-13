@@ -40,8 +40,17 @@ function getYouTubeVideoId(value){
 }
 function getYouTubeThumbnail(value){const id=getYouTubeVideoId(value);return id?`https://img.youtube.com/vi/${id}/hqdefault.jpg`:"";}
 function getDefaultSongCover(){return defaultSongCover;}
-function getSongListCover(song){return getYouTubeVideoId(song?.youtubeUrl)?getYouTubeThumbnail(song.youtubeUrl):getDefaultSongCover();}
-function handleSongThumbnailError(event){event.currentTarget.style.visibility="hidden";}
+function getSongListCover(song){return String(song?.coverImageUrl||"").trim()||(getYouTubeVideoId(song?.youtubeUrl)?getYouTubeThumbnail(song.youtubeUrl):getDefaultSongCover());}
+function handleSongThumbnailError(event){
+ const image=event.currentTarget;
+ if(!image.dataset.fallbackAttempted&&image.src!==new URL(getDefaultSongCover(),window.location.href).href){
+  image.dataset.fallbackAttempted="true";
+  image.src=getDefaultSongCover();
+  return;
+ }
+ image.hidden=true;
+ image.parentElement?.classList.add("is-fallback");
+}
 function usePublicSongs(enabled=true){
  const [value,setValue]=useState(null),[error,setError]=useState("");
  useEffect(()=>{
