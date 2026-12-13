@@ -432,7 +432,7 @@ function PublicHome(){
   <header><Link to="/" className={`public-brand public-brand-${theme}`} aria-label="Glory Song Library"><img className="public-brand-icon" src={`${process.env.PUBLIC_URL}/glory-logo.svg`} alt="" /><span className="public-brand-copy"><b>Glory</b><small>Song Library</small></span></Link><nav className={"public-header-links"+(mobileNavOpen?" menu-open":"")} aria-label="Main navigation"><a href="#all-songs" className={activeTab==="songs"?"active":""} onClick={()=>{setActiveTab("songs");setMobileNavOpen(false);}}>Songs</a><a href="#letters-mode" className={activeTab==="letters"?"active":""} onClick={()=>{setActiveTab("letters");setLetter("");setMobileNavOpen(false);}}>Letters</a><a href="#browse-languages" onClick={()=>setMobileNavOpen(false)}>Languages</a><Link className="secondary-btn" to="/login">Editor sign in</Link></nav><PublicThemeToggle/><button type="button" className="public-menu-toggle" aria-label="Toggle navigation menu" aria-expanded={mobileNavOpen} onClick={()=>setMobileNavOpen(open=>!open)}>☰</button></header>
   <section className="hero"><span className="hero-kicker">A LIBRARY FOR WORSHIP</span><h1>Sing with <em>one heart.</em></h1><p>Find the songs, lyrics and chords that bring your community together.</p>
    <div className="public-search-wrap" onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setSearchOpen(false);}}>
-    <div className="public-search"><span aria-hidden="true">⌕</span><input ref={searchInputRef} value={queryText} onFocus={()=>setSearchOpen(true)} onChange={e=>{updateFilter(setQueryText,e.target.value);setSearchOpen(true);}} placeholder="Search songs, lyrics, language or category…" aria-label="Search songs" aria-expanded={searchOpen} aria-controls="glory-search-suggestions"/>{queryText&&<button type="button" onClick={()=>{updateFilter(setQueryText,"");setSearchOpen(true);}} aria-label="Clear search">×</button>}<kbd>Ctrl / ⌘ K</kbd></div>
+    <div className="public-search"><span aria-hidden="true">⌕</span><input ref={searchInputRef} value={queryText} onFocus={()=>setSearchOpen(true)} onChange={e=>{updateFilter(setQueryText,e.target.value);setSearchOpen(true);}} placeholder="Search songs, lyrics, language or category…" aria-label="Search songs" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded={searchOpen} aria-controls="glory-search-suggestions"/>{queryText&&<button type="button" onClick={()=>{updateFilter(setQueryText,"");setSearchOpen(true);}} aria-label="Clear search">×</button>}<kbd>Ctrl / ⌘ K</kbd></div>
     {searchOpen&&<div className="search-suggestions" id="glory-search-suggestions" role="listbox" aria-label={queryText.trim()?"Matching songs":"Recent songs"}>{searchSuggestions.length?<><small>{queryText.trim()?"MATCHING SONGS":"RECENT SONGS"}</small>{searchSuggestions.map(song=><Link key={song.firebaseKey} to={"/song/"+song.firebaseKey} role="option" onClick={()=>setSearchOpen(false)}><span>♫</span><b>{song.songTitle}</b><small>{song.songLanguage||"Language not set"}</small></Link>)}</>:<p>No matching song titles.</p>}</div>}
    </div>
    <div className="hero-quick-filters" aria-label="Quick song filters">{quickItems.map(item=>{const isAll=item==="All";const isLanguage=languages.some(x=>taxonomyKey(x)===taxonomyKey(item));const active=isAll?language==="ALL"&&category==="ALL":isLanguage?taxonomyKey(language)===taxonomyKey(item):taxonomyKey(category)===taxonomyKey(item);return <button type="button" key={item} className={active?"active":""} onClick={()=>{if(isAll){setLanguage("ALL");setCategory("ALL");}else if(isLanguage){setLanguage(item);setCategory("ALL");}else{setCategory(item);setLanguage("ALL");}setLetter("");setVisibleCount(12);setActiveTab("songs");}}>{item}</button>;})}</div>
@@ -478,15 +478,16 @@ function PublicHome(){
 }
 function PublicSong(){
  const {id}=useParams(),{value,error}=usePublicSongs(),s=value?.[id]&&norm(id,value[id]),[fontSize,setFontSize]=useState(18);
+ const songLoaded=Boolean(s),songTitle=s?.songTitle||"",songLanguage=s?.songLanguage||"";
  useEffect(()=>{
   if(!s)return;
   const previousTitle=document.title;
-  document.title=s.songTitle+" | Glory Song Library";
+  document.title=songTitle+" | Glory Song Library";
   const image=window.location.origin+process.env.PUBLIC_URL+"/glory-logo.svg";
-  const description="Read the lyrics for "+s.songTitle+" in the Glory worship song library. "+(s.songLanguage||"Multilingual")+" worship songs and resources.";
+  const description="Read the lyrics for "+songTitle+" in the Glory worship song library. "+(songLanguage||"Multilingual")+" worship songs and resources.";
   const restore=[
    applyMetaTag("name","description",description),
-   applyMetaTag("property","og:title",s.songTitle+" | Glory Song Library"),
+   applyMetaTag("property","og:title",songTitle+" | Glory Song Library"),
    applyMetaTag("property","og:description",description),
    applyMetaTag("property","og:type","article"),
    applyMetaTag("property","og:image",image),
@@ -494,13 +495,13 @@ function PublicSong(){
    applyMetaTag("name","twitter:card","summary")
   ];
   return ()=>{document.title=previousTitle;restore.reverse().forEach(reset=>reset());};
- },[id,s?.songTitle,s?.songLanguage]);
+ },[id,songTitle,songLanguage]);
  const [videoOpen,setVideoOpen]=useState(()=>{try{return sessionStorage.getItem("glory-reader-video:"+id)==="open";}catch{return false;}});
  const [isFavorite,setIsFavorite]=useState(()=>{try{return JSON.parse(localStorage.getItem("glory-favorite-songs")||"[]").includes(id);}catch{return false;}});
  const clampSize=n=>Math.max(14,Math.min(36,n));
- const languageTag=lang=>{const v=String(lang||"").toLowerCase();if(v.includes("hindi"))return "hi";if(v.includes("marathi"))return "mr";if(v.includes("gujarati"))return "gu";if(v.includes("english"))return "en";return undefined;};
+ const languageTag=lang=>{const v=String(lang||"").toLowerCase();if(v.includes("hindi"))return "hi";if(v.includes("marathi"))return "mr";if(v.includes("gujarati"))return "gu";if(v.includes("gamit"))return "gbl";if(v.includes("english"))return "en";return undefined;};
  useEffect(()=>{try{sessionStorage.setItem("glory-reader-video:"+id,videoOpen?"open":"closed");}catch{}},[id,videoOpen]);
- useEffect(()=>{if(!s)return;let lock=null,active=true;const request=async()=>{try{if("wakeLock" in navigator){lock=await navigator.wakeLock.request("screen");if(!active)await lock.release();}}catch{}};request();const release=()=>{if(lock)lock.release().catch(()=>{});};document.addEventListener("visibilitychange",request);return()=>{active=false;document.removeEventListener("visibilitychange",request);release();};},[!!s]);
+ useEffect(()=>{if(!songLoaded)return;let lock=null,active=true;const request=async()=>{try{if("wakeLock" in navigator){lock=await navigator.wakeLock.request("screen");if(!active)await lock.release();}}catch{}};request();const release=()=>{if(lock)lock.release().catch(()=>{});};document.addEventListener("visibilitychange",request);return()=>{active=false;document.removeEventListener("visibilitychange",request);release();};},[songLoaded]);
  const shareSong=async()=>{const url=window.location.href;try{if(navigator.share)await navigator.share({title:s?.songTitle||"Glory song",url});else if(navigator.clipboard)await navigator.clipboard.writeText(url);}catch{}};
  const toggleFavorite=()=>{try{const saved=JSON.parse(localStorage.getItem("glory-favorite-songs")||"[]");const next=Array.isArray(saved)?saved:[];const updated=isFavorite?next.filter(songId=>songId!==id):[...new Set([...next,id])];localStorage.setItem("glory-favorite-songs",JSON.stringify(updated));setIsFavorite(!isFavorite);}catch{}};
  const cleanLine=text=>String(text??"").replace(/\\.{3,}/g,"…");
