@@ -350,13 +350,13 @@ function applyMetaTag(attribute,key,value){
  return ()=>{if(created)node.remove();else if(previous===null)node.removeAttribute("content");else node.setAttribute("content",previous);};
 }
 const ENGLISH_LETTERS="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-function PublicSongCard({song}){
+function PublicSongCard({song,onOpen}){
  const videoAvailable=Boolean(getYouTubeVideoId(song.youtubeUrl));
  const titleLanguage=String(song.songLanguage||"").toLowerCase();
  const titleLang=titleLanguage.includes("hindi")?"hi":titleLanguage.includes("marathi")?"mr":titleLanguage.includes("gujarati")?"gu":titleLanguage.includes("gamit")?"gbl":titleLanguage.includes("english")?"en":undefined;
  const toneValue=String(song.songCategory||song.songLanguage||"").toLowerCase();
  const tone=toneValue.includes("prayer")?"prayer":toneValue.includes("worship")?"worship":toneValue.includes("christmas")||toneValue.includes("easter")?"seasonal":toneValue.includes("praise")?"praise":toneValue.includes("hindi")||toneValue.includes("marathi")||toneValue.includes("gamit")?"regional":toneValue.includes("english")?"english":"default";
- return <Link to={"/song/"+song.firebaseKey} className="public-song-card" aria-label={"Open "+song.songTitle}>
+ return <Link to={"/song/"+song.firebaseKey} className="public-song-card" aria-label={"Open "+song.songTitle} onClick={onOpen}>
   <span className="public-song-thumbnail" data-tone={tone} data-has-video={videoAvailable?"true":"false"} data-letter={Array.from(String(song.songTitle||"♫").trim())[0]||"♫"}>
    <img src={getSongListCover(song)} alt="" loading="lazy" decoding="async" onError={handleSongThumbnailError}/>
    <span className="song-thumbnail-music" aria-hidden="true">♫</span><span className="song-thumbnail-play" aria-hidden="true">▶</span>
@@ -365,7 +365,7 @@ function PublicSongCard({song}){
  </Link>;
 }
 function PublicHome(){
- const {theme}=useTheme();
+ const {theme}=useTheme(),location=useLocation();
  useEffect(()=>{
   const previousTitle=document.title;
   document.title="Glory Song Library | Worship Songs";
@@ -395,6 +395,21 @@ function PublicHome(){
   return ()=>window.removeEventListener("keydown",focusSearch);
  },[]);
  const [language,setLanguage]=useState("ALL"),[category,setCategory]=useState("ALL"),[sort,setSort]=useState("title"),[letter,setLetter]=useState(""),[visibleCount,setVisibleCount]=useState(12);
+ const saveLibraryState=()=>{try{sessionStorage.setItem("glory-public-library-state",JSON.stringify({queryText,language,category,sort,activeTab,script,letter,visibleCount,scrollY:window.scrollY}));}catch{}};
+ const preserveLibrary=Boolean(location.state?.preserveLibrary),songsLoaded=s!==null;
+ useEffect(()=>{
+  if(!preserveLibrary||!songsLoaded)return;
+  try{
+   const saved=JSON.parse(sessionStorage.getItem("glory-public-library-state")||"null");
+   if(!saved)return;
+   setQueryText(saved.queryText||"");setDebouncedQueryText(saved.queryText||"");
+   setLanguage(saved.language||"ALL");setCategory(saved.category||"ALL");
+   setSort(saved.sort||"title");setActiveTab(saved.activeTab||"songs");
+   setScript(saved.script||"devanagari");setLetter(saved.letter||"");
+   setVisibleCount(Math.max(12,Number(saved.visibleCount)||12));
+   requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo(0,Number(saved.scrollY)||0)));
+  }catch{}
+ },[location.key,preserveLibrary,songsLoaded]);
  const resultsRef=useRef(null);
  const activeFilterCount=(language!=="ALL"?1:0)+(category!=="ALL"?1:0)+(sort!=="title"?1:0)+(queryText.trim()?1:0)+(letter?1:0);
  useEffect(()=>{if(letter)resultsRef.current?.scrollIntoView({behavior:"smooth",block:"start"});},[letter]);
@@ -433,7 +448,7 @@ function PublicHome(){
   <section className="hero"><span className="hero-kicker">A LIBRARY FOR WORSHIP</span><h1>Sing with <em>one heart.</em></h1><p>Find the songs, lyrics and chords that bring your community together.</p>
    <div className="public-search-wrap" onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setSearchOpen(false);}}>
     <div className="public-search"><span aria-hidden="true">⌕</span><input ref={searchInputRef} value={queryText} onFocus={()=>setSearchOpen(true)} onChange={e=>{updateFilter(setQueryText,e.target.value);setSearchOpen(true);}} placeholder="Search songs, lyrics, language or category…" aria-label="Search songs" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded={searchOpen} aria-controls="glory-search-suggestions"/>{queryText&&<button type="button" onClick={()=>{updateFilter(setQueryText,"");setSearchOpen(true);}} aria-label="Clear search">×</button>}<kbd>Ctrl / ⌘ K</kbd></div>
-    {searchOpen&&<div className="search-suggestions" id="glory-search-suggestions" role="listbox" aria-label={queryText.trim()?"Matching songs":"Recent songs"}>{searchSuggestions.length?<><small>{queryText.trim()?"MATCHING SONGS":"RECENT SONGS"}</small>{searchSuggestions.map(song=><Link key={song.firebaseKey} to={"/song/"+song.firebaseKey} role="option" onClick={()=>setSearchOpen(false)}><span>♫</span><b>{song.songTitle}</b><small>{song.songLanguage||"Language not set"}</small></Link>)}</>:<p>No matching song titles.</p>}</div>}
+    {searchOpen&&<div className="search-suggestions" id="glory-search-suggestions" role="listbox" aria-label={queryText.trim()?"Matching songs":"Recent songs"}>{searchSuggestions.length?<><small>{queryText.trim()?"MATCHING SONGS":"RECENT SONGS"}</small>{searchSuggestions.map(song=><Link key={song.firebaseKey} to={"/song/"+song.firebaseKey} role="option" onClick={()=>{saveLibraryState();setSearchOpen(false);}}><span>♫</span><b>{song.songTitle}</b><small>{song.songLanguage||"Language not set"}</small></Link>)}</>:<p>No matching song titles.</p>}</div>}
    </div>
    <div className="hero-quick-filters" aria-label="Quick song filters">{quickItems.map(item=>{const isAll=item==="All";const isLanguage=languages.some(x=>taxonomyKey(x)===taxonomyKey(item));const active=isAll?language==="ALL"&&category==="ALL":isLanguage?taxonomyKey(language)===taxonomyKey(item):taxonomyKey(category)===taxonomyKey(item);return <button type="button" key={item} className={active?"active":""} onClick={()=>{if(isAll){setLanguage("ALL");setCategory("ALL");}else if(isLanguage){setLanguage(item);setCategory("ALL");}else{setCategory(item);setLanguage("ALL");}setLetter("");setVisibleCount(12);setActiveTab("songs");}}>{item}</button>;})}</div>
    <div className="hero-meta"><span>♫ {allSongs.length} songs</span><span>·</span><span>Multiple languages</span></div>
@@ -441,7 +456,7 @@ function PublicHome(){
   {d&&<section className="daily"><small>TODAY'S VERSE</small><p>“{d.text}”</p><b>{d.reference}</b></section>}
   <section className="discovery-section recent-section" aria-labelledby="recent-heading">
    <div className="discovery-heading"><div><span className="section-kicker">FRESH TO THE LIBRARY</span><h2 id="recent-heading">Recently added</h2><p>New songs and updates for your next time of worship.</p></div></div>
-   {recentSongs.length?<div className="recent-song-row">{recentSongs.map(song=><PublicSongCard song={song} key={song.firebaseKey}/>)}</div>:<p className="discovery-empty">New songs will appear here as they are published.</p>}
+   {recentSongs.length?<div className="recent-song-row">{recentSongs.map(song=><PublicSongCard song={song} key={song.firebaseKey} onOpen={saveLibraryState}/>)}</div>:<p className="discovery-empty">New songs will appear here as they are published.</p>}
   </section>
   <section className="discovery-section" id="browse-languages" aria-labelledby="languages-heading">
    <div className="discovery-heading"><div><span className="section-kicker">FIND YOUR LANGUAGE</span><h2 id="languages-heading">Browse by language</h2><p>Explore songs in the language your community sings.</p></div></div>
