@@ -5007,3 +5007,33 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   .app-theme .public .public-song-thumbnail img,
   .app-theme .public .song-thumbnail-play{transition:none}
 }
+
+.app-theme .public-song-skeleton{
+  min-width:0;overflow:hidden;border:1px solid var(--glory-border);
+  border-radius:var(--glory-radius-card);background:var(--glory-surface);
+}
+.app-theme .public-song-skeleton>span{
+  display:block;width:100%;aspect-ratio:16/9;
+  background:linear-gradient(100deg,var(--glory-raised) 20%,var(--glory-accent-soft) 38%,var(--glory-raised) 58%);
+  background-size:200% 100%;animation:glory-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.app-theme .public-song-skeleton>div{display:grid;gap:12px;padding:16px}
+.app-theme .public-song-skeleton b,.app-theme .public-song-skeleton small{
+  display:block;height:14px;border-radius:7px;
+  background:linear-gradient(100deg,var(--glory-raised) 20%,var(--glory-accent-soft) 38%,var(--glory-raised) 58%);
+  background-size:200% 100%;animation:glory-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+.app-theme .public-song-skeleton small{width:62%;height:11px}
+@keyframes glory-skeleton-shimmer{to{background-position-x:-200%}}
+@media(max-width:600px){
+ .app-theme .public-song-skeleton{display:grid;grid-template-columns:112px minmax(0,1fr);min-height:96px}
+ .app-theme .public-song-skeleton>span{height:100%;min-height:96px;aspect-ratio:auto}
+ .app-theme .public-song-skeleton>div{align-content:center}
+}
+@media(min-width:390px) and (max-width:600px){
+ .app-theme .public-song-skeleton{display:block;min-height:0}
+ .app-theme .public-song-skeleton>span{height:auto;aspect-ratio:16/9;min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .app-theme .public-song-skeleton>span,.app-theme .public-song-skeleton b,.app-theme .public-song-skeleton small{animation:none}
+}
