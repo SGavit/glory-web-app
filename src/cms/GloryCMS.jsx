@@ -365,8 +365,10 @@ function PublicSongCard({song,onOpen}){
  const videoAvailable=Boolean(getYouTubeVideoId(song.youtubeUrl));
  const titleLanguage=String(song.songLanguage||"").toLowerCase();
  const titleLang=titleLanguage.includes("hindi")?"hi":titleLanguage.includes("marathi")?"mr":titleLanguage.includes("gujarati")?"gu":titleLanguage.includes("gamit")?"gbl":titleLanguage.includes("english")?"en":undefined;
- const toneValue=String(song.songCategory||song.songLanguage||"").toLowerCase();
- const tone=toneValue.includes("prayer")?"prayer":toneValue.includes("worship")?"worship":toneValue.includes("christmas")||toneValue.includes("easter")?"seasonal":toneValue.includes("praise")?"praise":toneValue.includes("hindi")||toneValue.includes("marathi")||toneValue.includes("gamit")?"regional":toneValue.includes("english")?"english":"default";
+ const categoryValue=String(song.songCategory||"").toLowerCase();
+ const languageValue=String(song.songLanguage||"").toLowerCase();
+ const toneValue=["prayer","christmas","easter","praise"].some(name=>categoryValue.includes(name))?categoryValue:(languageValue||categoryValue);
+ const tone=toneValue.includes("prayer")?"prayer":toneValue.includes("christmas")||toneValue.includes("easter")?"seasonal":toneValue.includes("praise")?"praise":toneValue.includes("hindi")||toneValue.includes("marathi")||toneValue.includes("gujarati")||toneValue.includes("gamit")?"regional":toneValue.includes("english")?"english":toneValue.includes("worship")?"worship":"default";
  return <Link to={"/song/"+song.firebaseKey} className="public-song-card" aria-label={"Open "+song.songTitle} onClick={onOpen}>
   <span className="public-song-thumbnail" data-tone={tone} data-has-video={videoAvailable?"true":"false"} data-letter={Array.from(String(song.songTitle||"♫").trim())[0]||"♫"}>
    <img src={getSongListCover(song)} alt="" loading="lazy" decoding="async" onError={handleSongThumbnailError}/>
