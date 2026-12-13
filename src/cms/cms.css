@@ -5305,3 +5305,12 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
   opacity:1;color:var(--glory-muted);background:var(--glory-page);
   border-color:var(--glory-border);cursor:not-allowed;
 }
+
+.app-theme .public .public-song-thumbnail[data-tone="seasonal"]{background:linear-gradient(135deg,#b77948,#5b3853 82%)}
+.app-theme .public .public-song-thumbnail[data-tone="praise"]{background:linear-gradient(135deg,#8b6aa7,#384b76 82%)}
+.app-theme .public .song-thumbnail-music{
+  position:absolute;z-index:2;top:12px;right:14px;display:grid;place-items:center;
+  width:34px;height:34px;border:1px solid rgba(255,255,255,.2);border-radius:50%;
+  background:rgba(10,18,32,.18);color:rgba(255,255,255,.92);font-size:19px;
+}
+.app-theme .public .public-song-thumbnail[data-has-video="true"] .song-thumbnail-music{display:none}
