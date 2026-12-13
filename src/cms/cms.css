@@ -5190,3 +5190,64 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
  .app-theme .public footer nav{flex-wrap:wrap;gap:15px}
  .app-theme .public footer>small{grid-column:auto}
 }
+
+/* Step 4 — final page-level layout and accessibility refinements */
+.app-theme .public>header>.public-theme-toggle{
+  display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;
+  border:1px solid var(--glory-border);border-radius:50%;background:var(--glory-surface);color:var(--glory-text);
+}
+.app-theme .public>header>.public-theme-toggle:hover{border-color:var(--glory-accent);background:var(--glory-accent-soft)}
+.app-theme .public .public-header-links .secondary-btn{white-space:nowrap}
+.app-theme .public .letter-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px}
+.app-theme .public .letter-list button{min-width:48px;min-height:48px;height:48px;font-size:18px}
+.app-theme .public .letter-list button:disabled{opacity:.58;color:var(--glory-muted);background:var(--glory-page)}
+.app-theme .public-reader .reader-bottom-tools{
+  display:flex;justify-content:flex-end;margin-top:34px;padding-top:18px;border-top:1px solid var(--glory-border);
+}
+.app-theme .public-reader .reader-bottom-tools a{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 16px;
+  border:1px solid var(--glory-border);border-radius:var(--glory-radius-pill);
+  background:var(--glory-page);color:var(--glory-accent);font-size:14px;font-weight:650;
+}
+.app-theme .public-reader .reader-bottom-tools a:hover{border-color:var(--glory-accent);background:var(--glory-accent-soft)}
+.app-theme .public-reader article section p:lang(en){font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app-theme .public-reader article section p:lang(hi),
+.app-theme .public-reader article section p:lang(mr),
+.app-theme .public-reader article section p:lang(gu){font-family:"Noto Sans Devanagari",Inter,sans-serif}
+.app-theme .public-reader .reader-header{scroll-margin-top:0}
+.app-theme .public-reader .reader-back,
+.app-theme .public-reader .reader-size-btn,
+.app-theme .public-reader .reader-theme-toggle{touch-action:manipulation}
+.app-theme .public .daily{max-width:760px;margin:0 auto clamp(40px,5vw,64px)}
+.app-theme .public .library{scroll-margin-top:88px}
+.app-theme .public .public-tabs button,
+.app-theme .public .public-filter select,
+.app-theme .public .load-more,
+.app-theme .public .browse-tile,
+.app-theme .public .hero-quick-filters button{touch-action:manipulation}
+@media(max-width:600px){
+ .app-theme .public>header>.public-theme-toggle{width:44px;height:44px;min-width:44px}
+ .app-theme .public .letter-list{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+ .app-theme .public .letter-list button{min-width:0;width:100%;height:auto;min-height:44px;padding:0;font-size:16px}
+ .app-theme .public .letter-browser-head{gap:12px}
+ .app-theme .public .script-switch{width:100%}
+ .app-theme .public .script-switch button{flex:1}
+ .app-theme .public-reader .reader-header{gap:8px}
+ .app-theme .public-reader .reader-tools .reader-size-value{min-width:34px;text-align:center;font-size:12px}
+ .app-theme .public-reader article{padding-bottom:24px}
+ .app-theme .public-reader article section{margin-top:24px}
+ .app-theme .public-reader .reader-bottom-tools{margin-top:26px}
+}
+@media(max-width:389px){
+ .app-theme .public .letter-list{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .app-theme .public .public-header-links .secondary-btn{min-height:44px}
+}
+@media(min-width:601px) and (max-width:900px){
+ .app-theme .public .public-header-links{gap:12px}
+ .app-theme .public .public-header-links>a:not(.secondary-btn){font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ .app-theme .public .browse-tile,
+ .app-theme .public .hero-quick-filters button,
+ .app-theme .public .public-header-links a{transition:none}
+}
