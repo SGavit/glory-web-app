@@ -1,16 +1,16 @@
 {
   "files": {
-    "main.css": "/glory-web-app/static/css/main.57c29e60.css",
-    "main.js": "/glory-web-app/static/js/main.0d00fd08.js",
+    "main.css": "/glory-web-app/static/css/main.348bf9df.css",
+    "main.js": "/glory-web-app/static/js/main.a10a0e99.js",
     "static/js/488.2338ad5c.chunk.js": "/glory-web-app/static/js/488.2338ad5c.chunk.js",
     "static/media/default-song-cover.png": "/glory-web-app/static/media/default-song-cover.6a76594b6778f9607403.png",
     "index.html": "/glory-web-app/index.html",
-    "main.57c29e60.css.map": "/glory-web-app/static/css/main.57c29e60.css.map",
-    "main.0d00fd08.js.map": "/glory-web-app/static/js/main.0d00fd08.js.map",
+    "main.348bf9df.css.map": "/glory-web-app/static/css/main.348bf9df.css.map",
+    "main.a10a0e99.js.map": "/glory-web-app/static/js/main.a10a0e99.js.map",
     "488.2338ad5c.chunk.js.map": "/glory-web-app/static/js/488.2338ad5c.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.57c29e60.css",
-    "static/js/main.0d00fd08.js"
+    "static/css/main.348bf9df.css",
+    "static/js/main.a10a0e99.js"
   ]
 }
