@@ -5266,3 +5266,14 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
 .app-theme .public footer>small{font-size:13px}
 .app-theme :lang(gbl){font-family:"Noto Sans Devanagari",Inter,sans-serif}
 .app-theme .public .public-filter select{font-size:14px}
+
+/* Keep the song-card pattern vertical even on narrow 360px phones. */
+@media(max-width:389px){
+ .app-theme .public .public-song-card{display:flex;flex-direction:column;min-height:0}
+ .app-theme .public .public-song-thumbnail{width:100%;height:auto;min-height:0;aspect-ratio:16/9;border-radius:11px 11px 0 0}
+ .app-theme .public .public-song-thumbnail::after{background:linear-gradient(180deg,transparent 45%,rgba(5,10,20,.42))}
+ .app-theme .public .song-card-main{align-content:initial;padding:12px;gap:8px}
+ .app-theme .public .song-thumbnail-play{display:none}
+ .app-theme .public .public-song-skeleton{display:block;min-height:0}
+ .app-theme .public .public-song-skeleton>span{height:auto;min-height:0;aspect-ratio:16/9}
+}
