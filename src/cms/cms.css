@@ -5284,3 +5284,10 @@ body .shell[data-theme="dark"] .song-editor-tab-content .android-chord-chip.is-m
 }
 .app-theme .public-reader .reader-video-toggle span{white-space:nowrap}
 .app-theme .public-reader .reader-video-toggle svg{width:18px;height:18px;flex:0 0 18px}
+
+/* Maintain the 13px minimum for public supporting copy and controls. */
+.app-theme .public small,
+.app-theme .public kbd{font-size:13px}
+.app-theme .public .daily>small,
+.app-theme .public .search-suggestions>small,
+.app-theme .public .search-suggestions>a>small{font-size:13px}
